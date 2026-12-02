@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "0.1.0",
+  "issue": 3,
+  "interface": "OnFeatherCue(const FFeatherPresentationEvent& Event)",
+  "reducedVFXFlag": "bReducedVFX",
+  "cues": {
+    "Perfect": {
+      "actorTargets": ["BP_PlayerView", "BP_OpponentView", "BP_ShuttleView"],
+      "colorHex": "#70FFB8",
+      "ueLinear": [0.44, 1.0, 0.72, 1.0],
+      "durationSec": 0.28,
+      "spawnPoint": "Event.Contact",
+      "vfxPreset": {
+        "niagara": "NS_Feather_PerfectRing",
+        "shape": "Diamond shockwave ring + 8 radial wind sparks",
+        "shuttleTrailColor": "#70FFB8",
+        "trailDurationSec": 0.18
+      },
+      "noVFXFallback": {
+        "hudText": "PERFECT COUNTER  /  AP GAINED",
+        "reticlePulse": "Diamond reticle flash 120 ms",
+        "skipParticles": true
+      }
+    },
+    "DashRescue": {
+      "actorTargets": ["BP_PlayerView", "BP_OpponentView"],
+      "colorHex": "#45CCFA",
+      "ueLinear": [0.27, 0.80, 0.98, 1.0],
+      "durationSec": 0.24,
+      "spawnPoint": "Event.Contact",
+      "direction": "-Normalize(Event.Velocity)",
+      "vfxPreset": {
+        "niagara": "NS_Feather_DashArc",
+        "shape": "Swept cyan wind ribbon + low floor dust burst",
+        "keepClearOfShuttleSightline": true
+      },
+      "noVFXFallback": {
+        "hudText": "DASH SAVE",
+        "meterFlash": "Stamina bar border flash 150 ms",
+        "skipParticles": true
+      }
+    },
+    "Skill": {
+      "actorTargets": ["BP_PlayerView", "BP_OpponentView", "BP_ShuttleView"],
+      "colorHex": "#FFC247",
+      "secondaryHex": "#45CCFA",
+      "ueLinear": [1.0, 0.76, 0.28, 1.0],
+      "durationSec": 0.55,
+      "spawnPoint": "Event.Contact",
+      "vfxPreset": {
+        "niagara": "NS_Feather_GaleBreak",
+        "shape": "Dual-tone amber/cyan spiral ribbon attached to ShuttleOrigin",
+        "endCondition": "Next BallContact or Point"
+      },
+      "noVFXFallback": {
+        "hudText": "GALE BREAK",
+        "shuttleHighlight": "Amber emissive boost on Cork (1.5x)",
+        "skipParticles": true
+      }
+    },
+    "Tape": {
+      "actorTargets": ["BP_ShuttleView", "BP_Court"],
+      "colorHex": "#E3E3D4",
+      "ueLinear": [0.89, 0.89, 0.83, 1.0],
+      "durationSec": 0.22,
+      "spawnPoint": "Event.Contact",
+      "vfxPreset": {
+        "niagara": "NS_Feather_TapeRipple",
+        "shape": "Horizontal white ripple + 6 micro feather motes along net tape"
+      },
+      "noVFXFallback": {
+        "hudText": "TAPE CLIP",
+        "netHighlight": "Brief white tint pulse on net tape 160 ms",
+        "skipParticles": true
+      }
+    },
+    "BossPhase": {
+      "actorTargets": ["BP_OpponentView"],
+      "colorHex": "#FF3B30",
+      "accentHex": "#FFC247",
+      "ueLinear": [1.0, 0.23, 0.19, 1.0],
+      "durationSec": 0.65,
+      "spawnPoint": "OpponentView Feet",
+      "vfxPreset": {
+        "niagara": "NS_Feather_BossPhase2Burst",
+        "shape": "Expanding crimson-gold floor ring + vertical wind pillar (non-occluding alpha <= 0.35)"
+      },
+      "noVFXFallback": {
+        "hudText": "BOSS PHASE II  /  ACTIVE ATTACK",
+        "materialSwap": "Switch BP_OpponentView to MI_TowerKeeper_Phase2",
+        "scoreboardBadge": "PHASE II amber highlight 2.4 s",
+        "skipParticles": true
+      }
+    }
+  }
+}
