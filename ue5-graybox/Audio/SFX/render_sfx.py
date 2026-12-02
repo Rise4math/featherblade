@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Deterministic 48 kHz 16-bit PCM WAV synthesizer and verifier for Folded Feather Issue #7."""
+"""Deterministic 48 kHz 16-bit PCM WAV SFX renderer, baseline generator, and independent verifier (#7)."""
 
+import argparse
 import hashlib
 import json
 import math
 from pathlib import Path
 import random
 import struct
+import sys
 import wave
 
 SR = 48000
@@ -46,8 +48,7 @@ def apply_fades_and_normalize(samples, target_dbfs=-2.0, fade_in_ms=1.5, fade_ou
     samples[0] = 0.0
     samples[-1] = 0.0
     peak = max(abs(s) for s in samples) or 1.0
-    target_amp = 10.0 ** (target_dbfs / 20.0)
-    scale = target_amp / peak
+    scale = (10.0 ** (target_dbfs / 20.0)) / peak
     return [s * scale for s in samples]
 
 
@@ -201,43 +202,29 @@ def synth_blessing(seed, pitch):
 
 
 RECIPES = {
-    "hit": synth_hit,
-    "smash": synth_smash,
-    "perfect": synth_perfect,
-    "rescue": synth_rescue,
-    "dash": synth_dash,
-    "tape": synth_tape,
-    "landing": synth_landing,
-    "point_win": synth_point_win,
-    "point_lose": synth_point_lose,
-    "blessing": synth_blessing,
+    "hit": synth_hit, "smash": synth_smash, "perfect": synth_perfect, "rescue": synth_rescue,
+    "dash": synth_dash, "tape": synth_tape, "landing": synth_landing,
+    "point_win": synth_point_win, "point_lose": synth_point_lose, "blessing": synth_blessing,
 }
 
 
 def write_wav(path: Path, chans):
-    n_ch = len(chans)
-    n_frames = len(chans[0])
+    n_ch, n_frames = len(chans), len(chans[0])
     interleaved = []
     for i in range(n_frames):
         for c in range(n_ch):
-            s = max(-1.0, min(1.0, chans[c][i]))
-            interleaved.append(int(round(s * 32767.0)))
+            interleaved.append(int(round(max(-1.0, min(1.0, chans[c][i])) * 32767.0)))
     raw = struct.pack(f"<{len(interleaved)}h", *interleaved)
     with wave.open(str(path), "wb") as wf:
         wf.setnchannels(n_ch)
         wf.setsampwidth(2)
         wf.setframerate(SR)
         wf.writeframes(raw)
-    return raw
 
 
-def verify_wav(path: Path):
+def inspect_wav(path: Path):
     with wave.open(str(path), "rb") as wf:
-        ch = wf.getnchannels()
-        sw = wf.getsampwidth()
-        sr = wf.getframerate()
-        nf = wf.getnframes()
-        comp = wf.getcomptype()
+        ch, sw, sr, nf, comp = wf.getnchannels(), wf.getsampwidth(), wf.getframerate(), wf.getnframes(), wf.getcomptype()
         raw = wf.readframes(nf)
     samples = struct.unpack(f"<{nf * ch}h", raw)
     peak_i = max(abs(x) for x in samples)
@@ -247,55 +234,89 @@ def verify_wav(path: Path):
     dc = (sum(samples) / len(samples)) / 32767.0
     start_max = max(abs(x) for x in samples[:ch])
     end_max = max(abs(x) for x in samples[-ch:])
-    sha = hashlib.sha256(path.read_bytes()).hexdigest()
     assert sr == 48000 and sw == 2 and comp == "NONE", f"Invalid WAV format: {path}"
     assert peak_i < 32767 and peak_db <= -1.0, f"Clipping or headroom violation: {path} ({peak_db:.2f} dBFS)"
     assert start_max == 0 and end_max == 0, f"Non-zero boundary sample: {path}"
     return {
-        "file": path.name,
-        "channels": ch,
-        "sampleRate": sr,
-        "bitDepth": sw * 8,
-        "durationSec": round(nf / sr, 4),
-        "peakDbfs": round(peak_db, 2),
-        "rmsDbfs": round(rms_db, 2),
-        "dcOffset": round(dc, 6),
-        "bytes": path.stat().st_size,
-        "sha256": sha,
+        "file": path.name, "channels": ch, "sampleRate": sr, "bitDepth": sw * 8,
+        "durationSec": round(nf / sr, 4), "peakDbfs": round(peak_db, 2),
+        "rmsDbfs": round(rms_db, 2), "dcOffset": round(dc, 6),
+        "bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
     }
 
 
-def main():
-    root = Path(__file__).resolve().parent
+def render_all(root: Path, exports: Path):
     project = json.loads((root / "sfx_project.json").read_text(encoding="utf-8"))
-    exports = root / "Exports"
     exports.mkdir(parents=True, exist_ok=True)
     report = []
     reel_l, reel_r = [], []
     gap = [0.0] * int(SR * 0.30)
-
     for cue in project["cues"]:
         chans = RECIPES[cue["recipe"]](cue["seed"], cue["pitch"])
         out_path = exports / cue["file"]
         write_wav(out_path, chans)
-        info = verify_wav(out_path)
-        info["event"] = cue["event"]
+        info = inspect_wav(out_path)
+        info["hook"] = cue["hook"]
         report.append(info)
         if len(chans) == 1:
             reel_l.extend(chans[0]); reel_r.extend(chans[0])
         else:
             reel_l.extend(chans[0]); reel_r.extend(chans[1])
         reel_l.extend(gap); reel_r.extend(gap)
-
     reel_path = exports / "SFX_Preview_Reel.wav"
     write_wav(reel_path, [reel_l, reel_r])
-    reel_info = verify_wav(reel_path)
-    reel_info["event"] = "PreviewReel"
+    reel_info = inspect_wav(reel_path)
+    reel_info["hook"] = "PreviewReel"
     report.append(reel_info)
+    return report
 
-    (root / "sfx_verification.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"PASS rendered and verified {len(report)} WAV files in {exports}")
+
+def verify_against_baseline(exports: Path, baseline_path: Path, strict_sha: bool):
+    expected = json.loads(baseline_path.read_text(encoding="utf-8"))
+    errors = []
+    for item in expected:
+        wav_path = exports / item["file"]
+        if not wav_path.is_file():
+            errors.append(f"Missing WAV: {item['file']}")
+            continue
+        actual = inspect_wav(wav_path)
+        for field in ("channels", "sampleRate", "bitDepth", "durationSec", "bytes"):
+            if actual[field] != item[field]:
+                errors.append(f"{item['file']} {field}: actual={actual[field]} != baseline={item[field]}")
+        if strict_sha and actual["sha256"] != item["sha256"]:
+            errors.append(f"{item['file']} sha256 mismatch: actual={actual['sha256']} != baseline={item['sha256']}")
+    if errors:
+        print("FAIL SFX verification:\n" + "\n".join(errors), file=sys.stderr)
+        return 1
+    mode = "strict SHA-256 + acoustic" if strict_sha else "acoustic + structural"
+    print(f"PASS verified {len(expected)} SFX WAV files ({mode})")
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--render", action="store_true", help="Render WAV files only (default)")
+    group.add_argument("--write-baseline", action="store_true", help="Render WAV files and write sfx_verification.json")
+    group.add_argument("--verify", action="store_true", help="Independently verify existing Exports/ against sfx_verification.json")
+    parser.add_argument("--strict-sha", action="store_true", help="Require exact SHA-256 match during --verify")
+    parser.add_argument("--out-dir", type=Path, default=None, help="Override Exports directory")
+    args = parser.parse_args()
+
+    root = Path(__file__).resolve().parent
+    exports = args.out_dir or (root / "Exports")
+    baseline = root / "sfx_verification.json"
+
+    if args.verify:
+        return verify_against_baseline(exports, baseline, args.strict_sha)
+    report = render_all(root, exports)
+    if args.write_baseline:
+        baseline.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"PASS rendered {len(report)} SFX WAV files and updated {baseline.name}")
+    else:
+        print(f"PASS rendered {len(report)} SFX WAV files in {exports} (baseline untouched)")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
