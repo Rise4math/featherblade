@@ -1,4 +1,5 @@
 #include "Rules.h"
+#include "Match.h"
 #include <algorithm>
 #include <cmath>
 #include <locale>
@@ -90,6 +91,19 @@ bool readRules(std::string_view text, Rules& out, std::string& error) {
     for (const auto& p : parsed.shots) topSpeed = std::max(topSpeed,p.maxSpeed);
     if (!(topSpeed <= 160 && parsed.drag*topSpeed/parsed.hz <= 0.7)) {
         error = "Raise integration rate or lower launch speed and drag"; return false;
+    }
+    if (parsed.windSpeed<=0) {
+        error = "windSpeed must be positive. Use 1 to keep the base running speed.";
+        return false;
+    }
+    Match opening(parsed,1);
+    Intent serve;
+    serve.action=Action::Swing;
+    opening.tick({serve,Intent{}});
+    const auto& flight=opening.forecast();
+    if (flight.end!=Contact::Ground || judge(parsed,opening.state(),flight.end,flight.landing).reason!=Fault::Inside) {
+        error = "Configured serve cannot land in the diagonal service box. Check serveAngle, serveHeight, serveDepth and Clear speeds.";
+        return false;
     }
     out = parsed; error.clear(); return true;
 }

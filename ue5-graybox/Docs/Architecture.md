@@ -4,7 +4,7 @@
 
 | 层 | 入口 | 职责 |
 | --- | --- | --- |
-| 参数 | `feather::readRules` | 加载 `Content/Rules/Graybox.ini`。未知键、缺项、重复键与非法范围报错 |
+| 参数 | `feather::readRules` | 加载 `Content/Rules/Graybox.ini`。校验字段和范围，用对局规则校验固定发球的落点，并要求风祝福的移动倍率为正 |
 | 物理 | `advance`、`predict`、`launchVelocity`、`attackVelocity` | 统一求解飞行、触网扫掠、擦网减速、地面扫掠与预测 |
 | 规则 | `Match::tick`、`judge`、`Match::choose` | 推进走位和战斗，判分，管理对局、祝福和 Boss |
 | AI | `Bot::think` | 读取预测和状态，以有限反应时间规划跑位与回球，输出普通输入 |

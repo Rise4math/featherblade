@@ -28,6 +28,31 @@ void serve(Match& game) {
     game.tick(inputs);
     check(game.state().phase==Phase::Rally && game.state().serviceFlight,"failed to serve");
 }
+void rulePlayability(const std::string& source) {
+    const auto withRule=[&](const std::string& key,const std::string& value) {
+        auto fixture=source;
+        const auto prefix="\n"+key+"=";
+        const auto line=fixture.find(prefix);
+        check(line!=std::string::npos,"rule fixture key is missing");
+        const auto start=line+prefix.size();
+        const auto end=fixture.find('\n',start);
+        check(end!=std::string::npos,"rule fixture line is incomplete");
+        fixture.replace(start,end-start,value);
+        return fixture;
+    };
+    Rules loaded;
+    loaded.serveAngle=50;
+    loaded.windSpeed=1.7;
+    std::string error;
+    check(!readRules(withRule("serveAngle","5"),loaded,error) && error.find("serveAngle")!=std::string::npos,
+        "rules accepted a serve that hits the net");
+    check(!readRules(withRule("windSpeed","0"),loaded,error) && error.find("windSpeed")!=std::string::npos,
+        "rules accepted a Wind blessing that prevents running");
+    check(loaded.serveAngle==50 && loaded.windSpeed==1.7,"invalid rules changed the loaded configuration");
+    check(readRules(withRule("windSpeed","1"),loaded,error) && loaded.windSpeed==1,
+        "neutral Wind speed should load");
+    std::cout<<"PASS rules reject unplayable serve and Wind settings\n";
+}
 void physics(const Rules& r) {
     std::array<Forecast,5> paths;
     const std::array<Vec,5> starts={Vec{-4,0,2.45},Vec{-2,0,2.70},Vec{-3,0,2.40},Vec{-2,0,2.25},Vec{-0.65,0,1.55}};
@@ -434,6 +459,7 @@ int main(int argc,char** argv) {
         Rules r; if (!readRules(data,r,error)) throw std::runtime_error(error);
         Rules invalid;
         check(!readRules(data+"\nhz=0\n",invalid,error) && !readRules("hz=240",invalid,error),"invalid config accepted");
+        rulePlayability(data);
         physics(r);
         inputBoundary(r);
         combat(r);
