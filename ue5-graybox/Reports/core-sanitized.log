@@ -7,6 +7,7 @@ shot 3: speed=12.762 m/s apex=2.32845 m net=2.31091 m landing=4.64992 m time=0.9
 shot 4: speed=2.81437 m/s apex=1.72275 m net=1.62501 m landing=0.800003 m time=0.802185 s
 PASS flight, cadence, sweep, tape and court rulings
 PASS frame input boundary, late rally press, and catch-up budget
+PASS tape cues retain the collision sample and same-step net faults
 PASS precise counter, early and late windows, pressure, dash reach, stamina and AP guard
 PASS dash reach lasts through the final movement step
 PASS AI recovers toward centre on a clearly wide return

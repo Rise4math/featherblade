@@ -153,6 +153,33 @@ void inputBoundary(const Rules& r) {
     std::cout<<"PASS frame input boundary, late rally press, and catch-up budget\n";
 }
 
+void tapeCue(const Rules& base) {
+    auto rules=base;
+    rules.serveAngle=12.7;
+    const double netFace=rules.radius+rules.netThickness*0.5;
+    Match game(rules,1);
+    serve(game);
+    bool sawTape=false;
+    for (int step=0;step<rules.hz*rules.maxFlight && game.state().phase==Phase::Rally && !sawTape;++step) {
+        game.tick({});
+        const auto event=std::find_if(game.events().begin(),game.events().end(),
+            [](const Event& cue){return cue.kind==EventKind::Tape;});
+        if (event==game.events().end()) continue;
+        sawTape=true;
+        check(close(event->position.x,-netFace) && event->position.y>0.2,
+            "tape cue did not retain the swept impact position");
+        check(game.state().ball.pos.x>event->position.x && event->velocity.x>0,
+            "tape cue did not capture the moving shuttle before the remaining step");
+    }
+    check(sawTape,"serve fixture did not graze the tape");
+
+    const Ball low{{-netFace,0,rules.netCentre-rules.tapeBand+1e-6},{0.25,0,0}};
+    const auto stopped=predict(rules,low);
+    check(stopped.end==Contact::Net && stopped.clippedTape,
+        "tape clip was lost when the net also stopped play in the same step");
+    std::cout<<"PASS tape cues retain the collision sample and same-step net faults\n";
+}
+
 struct TimingCases {
     Match early, centre, late, outsideReach;
 };
@@ -533,6 +560,7 @@ int main(int argc,char** argv) {
         rulePlayability(data);
         physics(r);
         inputBoundary(r);
+        tapeCue(r);
         combat(r);
         dashContactOnLastStep(r);
         botLeavesWideShot(r);

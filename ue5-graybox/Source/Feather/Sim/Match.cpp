@@ -223,7 +223,7 @@ void Match::tick(const std::array<Intent,2>& inputs) {
     for (auto& a:s.players) a.dashLeft=remaining(a.dashLeft,dt);
     auto collision=advance(cfg,s.ball,dt);
     s.flightTime+=dt*collision.fraction;
-    if (collision.kind==Contact::Tape) notices.push_back({EventKind::Tape,s.last});
+    if (const auto& tape=collision.tape) notices.push_back({EventKind::Tape,s.last,Shot::Clear,tape->pos,tape->vel});
     if (collision.kind==Contact::Ground || collision.kind==Contact::Net) scorePoint(judge(cfg,s,collision.kind,s.ball.pos));
     else if (s.flightTime>=cfg.maxFlight) scorePoint({other(s.last),Fault::Out});
 }

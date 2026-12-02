@@ -14,6 +14,7 @@
 | 项目 JSON 与 shell 语法 | 通过 |
 | 打包应用的冒烟启动器 | Linux 夹具测试通过。运行结果使用独立日志，拒绝沿用旧的成功记录、异常退出和超时 |
 | 跨平台原生检查 | Ubuntu 与 macOS 的 C++ 核心和冒烟夹具通过。[首轮 GitHub Actions](https://github.com/Rise4math/featherblade/actions/runs/46828156049) |
+| Gemini 素材源 | Chromium 成功渲染四张 SVG，五类 VFX 事件与 C++ 枚举一致。Linux 渲染的 19 个音效和 20 个配乐 WAV 均匹配交付 SHA-256。CI 用两种 Python 哈希种子重新渲染并逐文件比对，上传 `graybox-audio-wavs`。[音频产物和日志](https://github.com/Rise4math/featherblade/actions/runs/46973720424) |
 | UE 编辑器编译、资产保存、Mac 打包与图形客户端启动 | 环境阻塞，待执行 |
 
 日志见 [core-gcc.log](core-gcc.log)、[core-sanitized.log](core-sanitized.log)、[macos-preflight.log](macos-preflight.log)。
@@ -26,6 +27,7 @@
 | 调参校验 | 旧版加载 `serveAngle=5` 后，固定发球触网并给接发方计分。加载 `windSpeed=0` 后，选风祝福时跑速为 0 m/s。修复后两个用例均返回具体参数错误，`windSpeed=1` 可正常加载。GCC 常规和 ASan/UBSan 均通过 |
 | 物理稳定性 | 30、60、120 FPS 驱动下落点与预报一致。高速触网、高速触地、有限网宽、擦网、压线、出界及发球区通过 |
 | 网带回归 | 双向 0.25 m/s 擦网都在击球侧被截停并判触网失分。24 m/s 擦网减速后仍合法过网并界内落地 |
+| 擦网事件位置 | 调整发球角至 12.7°，事件记录球心擦网时的 X = −0.042 m，推进余下步长后球心到 X ≈ −0.036 m。擦网和触网终止出现在同一步时，轨迹预测仍记录擦网。常规与 ASan/UBSan 测试通过 |
 | 掉帧时的按键 | 100 ms 帧末按键不会回填到球落地前的补算步，分数判定保持有效。正常帧的触球和超出补算步数时保留待处理按键均通过 |
 | 多拍及 AI 对抗 | 12 个固定种子远征，共 129 分，最长一分 60 次触球。两个战术均触发，AI 使用过五种球路 |
 | 体能、重心、时机 | 同一来球比较普通触球、提前与延后反击、窗口内反击及跨步救球。验证出拍门槛、重心压力、跑速降低与体能消耗 |

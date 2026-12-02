@@ -256,8 +256,9 @@ void AFeatherMatchMode::DispatchEvents()
         Event.bPlayer = Notice.side == feather::Side::Near;
         const bool bContact = IsBallContact(Event.Cue);
         const bool bAthlete = Event.Cue == EC::Windup || Event.Cue == EC::Dash;
-        Event.Contact = ToUU(bContact || bAthlete ? Notice.position : Game.state().ball.pos);
-        Event.Velocity = ToUU(bContact || bAthlete ? Notice.velocity : Game.state().ball.vel);
+        const bool bHasNoticeTransform = bContact || bAthlete || Event.Cue == EC::Tape;
+        Event.Contact = ToUU(bHasNoticeTransform ? Notice.position : Game.state().ball.pos);
+        Event.Velocity = ToUU(bHasNoticeTransform ? Notice.velocity : Game.state().ball.vel);
         (Event.bPlayer ? PlayerView : OpponentView)->Notify(Event);
         if (bContact || Event.Cue == EC::Tape || Event.Cue == EC::Point)
         {

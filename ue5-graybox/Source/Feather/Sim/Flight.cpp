@@ -78,11 +78,12 @@ Impact advance(const Rules& r,Ball& b,double dt) {
     b.ignoringTape=true;
     b.vel=b.vel*r.tapeSpeedKeep;
     b.vel.z=std::max(0.,b.vel.z);
+    const Ball tape=b;
     if (t<1) {
         auto after=advance(r,b,dt*(1-t));
-        if (after.kind==Contact::Ground || after.kind==Contact::Net) return {after.kind,t+(1-t)*after.fraction};
+        if (after.kind==Contact::Ground || after.kind==Contact::Net) return {after.kind,t+(1-t)*after.fraction,tape};
     }
-    return {Contact::Tape,1};
+    return {Contact::Tape,1,tape};
 }
 Forecast predict(const Rules& r,Ball b) {
     Forecast f;
@@ -93,7 +94,7 @@ Forecast predict(const Rules& r,Ball b) {
     for (int i=0;i<static_cast<int>(std::ceil(r.maxFlight*r.hz));++i) {
         Vec prior=b.pos;
         auto impact=advance(r,b,dt);
-        if (impact.kind==Contact::Tape) f.clippedTape=true;
+        if (impact.tape) f.clippedTape=true;
         f.duration+=dt*impact.fraction;
         f.apex=std::max(f.apex,b.pos.z);
         if (prior.x*b.pos.x<=0 && prior.x!=b.pos.x)

@@ -2,6 +2,7 @@
 #include "Rules.h"
 #include <algorithm>
 #include <cmath>
+#include <optional>
 #include <vector>
 
 namespace feather {
@@ -18,7 +19,11 @@ struct Vec {
 inline double bounded(double x,double lo,double hi) { return std::clamp(x,lo,hi); }
 struct Ball { Vec pos{}, vel{}; bool ignoringTape{}; };
 enum class Contact { None, Tape, Ground, Net };
-struct Impact { Contact kind{Contact::None}; double fraction{1}; };
+struct Impact {
+    Contact kind{Contact::None};
+    double fraction{1};
+    std::optional<Ball> tape{};
+};
 struct Sample { double time; Vec pos, vel; };
 struct Forecast {
     std::vector<Sample> samples;
