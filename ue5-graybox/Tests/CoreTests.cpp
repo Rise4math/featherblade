@@ -222,6 +222,26 @@ void combat(const Rules& r) {
     std::cout<<"PASS precise counter, early and late windows, pressure, dash reach, stamina and AP guard\n";
 }
 
+void botLeavesWideShot(const Rules& r) {
+    Match game=timingCases(r).centre;
+    auto wide=stroke(game,Side::Far,Shot::Clear,Action::Counter);
+    wide.aim.y=r.halfWidth+r.runOff;
+    game.tick({Intent{},wide});
+    const auto& flight=game.forecast();
+    check(game.state().last==Side::Far && flight.end==Contact::Ground &&
+        flight.landing.y>r.halfWidth+r.botAimError,"fixture did not produce a clearly wide return");
+    Bot near(Side::Near,1);
+    for (int step=0;step<r.hz*r.maxFlight && game.state().phase==Phase::Rally;++step) {
+        const auto input=near.think(game,Difficulty::Standard);
+        check(!input.dash && input.action==Action::None,"AI tried to play a clearly wide return");
+        check(input.move.y*game.state().players[index(Side::Near)].pos.y<=0,"AI moved outward to chase a wide return");
+        game.tick({input,Intent{}});
+    }
+    check(game.state().phase==Phase::Point && game.state().score[index(Side::Near)]==1 && game.state().fault==Fault::Out,
+        "wide return did not score for the receiver");
+    std::cout<<"PASS AI recovers toward centre on a clearly wide return\n";
+}
+
 void botDashCooldown(const Rules& base) {
     auto rules=base;
     rules.dashCooldown=20;
@@ -463,6 +483,7 @@ int main(int argc,char** argv) {
         physics(r);
         inputBoundary(r);
         combat(r);
+        botLeavesWideShot(r);
         botDashCooldown(r);
         blessings(r);
         skillOutcome(r);

@@ -5,6 +5,13 @@ namespace feather {
 void Bot::plan(const Match& game,double uncertainty) {
     auto& s=game.state();
     auto& r=game.rules();
+    const double spread=r.botAimError*uncertainty;
+    // Keep recovering when a prediction is outside the lines by more than our aim error.
+    const auto& landing=game.forecast().landing;
+    if (std::abs(landing.y)>r.halfWidth+spread || std::abs(landing.x)>r.halfLength+spread) {
+        fired=true;
+        return;
+    }
     auto& me=s.players[index(side)];
     auto& foe=s.players[index(other(side))];
     double dir=forward(side), now=s.flightTime;
@@ -25,11 +32,6 @@ void Bot::plan(const Match& game,double uncertainty) {
         }
     }
     if (best==std::numeric_limits<double>::max()) { fired=true; return; }
-    // Leave obviously long/wide balls. Error close to a line comes from finite perception.
-    auto landing=game.forecast().landing;
-    if (std::abs(landing.y)>r.halfWidth+r.botAimError*uncertainty ||
-        std::abs(landing.x)>r.halfLength+r.botAimError*uncertainty) { fired=true; return; }
-    double spread=r.botAimError*uncertainty;
     destination.y+=rng.signedUnit()*spread*0.55;
     hitAt+=rng.signedUnit()*r.botTimingError*uncertainty;
     bool high=contact.z>r.netCentre+0.36 && -contact.x*dir<r.halfLength*0.79;
