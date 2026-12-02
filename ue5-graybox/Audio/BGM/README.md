@@ -17,6 +17,8 @@ python3 ue5-graybox/Audio/BGM/render_bgm.py --write-baseline --stems --audition-
 
 - **确定性说明**：已修复 Python `hash()` 进程随机化缺陷，改用 `SHA-256(track_id)` 派生固定随机种子，并在 macOS arm64 上通过不同 `PYTHONHASHSEED`（`11` / `999`）独立进程验证全部 20 个 WAV 的 SHA-256 完全一致；不同操作系统 libm 浮点实现可能存在 1-ULP 量化差异，跨平台以实测与同机跨进程一致性为准。
 
+GitHub Actions 的 `graybox-audio-wavs` 产物按 `BGM/` 和 `SFX/` 存放试听 WAV。配乐分轨位于 `BGM/Stems/`，三遍循环试听轨位于 `BGM/Audition/`。
+
 ## 曲目、分轨与三遍试听轨清单
 
 | 曲目 | 触发时机 | BPM / 拍号 / 调式 | 循环进出点 | 阶段过渡拍点 | 分轨与试听产物 |
