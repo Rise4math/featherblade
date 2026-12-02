@@ -197,6 +197,36 @@ void combat(const Rules& r) {
     std::cout<<"PASS precise counter, early and late windows, pressure, dash reach, stamina and AP guard\n";
 }
 
+void botDashCooldown(const Rules& base) {
+    auto rules=base;
+    rules.dashCooldown=20;
+    rules.dashDuration=.24;
+    rules.dashReach=2;
+    Match game(rules,2);
+    Bot near(Side::Near,103),far(Side::Far,213);
+    int dashes=0;
+    for (int step=0;step<150*rules.hz;++step) {
+        const auto phase=game.state().phase;
+        if (phase==Phase::Won || phase==Phase::Lost) break;
+        if (phase==Phase::Blessing) {
+            check(game.choose(Blessing::Wind),"could not continue dash fixture");
+            continue;
+        }
+        const std::array<Intent,2> inputs{
+            near.think(game,Difficulty::Hard),far.think(game,Difficulty::Easy)
+        };
+        game.tick(inputs);
+        for (Side side : {Side::Near,Side::Far}) {
+            if (inputs[index(side)].dash) {
+                check(emitted(game,EventKind::Dash,side),"AI requested a dash that the match refused");
+                ++dashes;
+            }
+        }
+    }
+    check(dashes>0,"dash fixture produced no dashes");
+    std::cout<<"PASS AI dash requests respect the match cooldown\n";
+}
+
 Match unlockBoss(const Rules& r) {
     Match game(r,1);
     Bot near(Side::Near,102),far(Side::Far,212);
@@ -407,6 +437,7 @@ int main(int argc,char** argv) {
         physics(r);
         inputBoundary(r);
         combat(r);
+        botDashCooldown(r);
         blessings(r);
         skillOutcome(r);
         Totals a;

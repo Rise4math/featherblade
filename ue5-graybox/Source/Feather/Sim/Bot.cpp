@@ -70,7 +70,7 @@ Intent Bot::think(const Match& game,Difficulty difficulty) {
     Vec distance=destination-me.pos;
     input.move=distance.flat().unit()*bounded(distance.flatSize()/0.28,0,1);
     if (s.last!=side && planned && !fired) {
-        if (hurry && !dashed && me.stamina>=r.dashCost+r.swingCost &&
+        if (hurry && !dashed && game.canDash(side) && me.stamina>=r.dashCost+r.swingCost &&
             distance.flatSize()>r.reach*0.75 &&
             hitAt-s.flightTime<=r.dashDuration+distance.flatSize()/game.speed(side)*0.5) {
             input.dash=true; dashed=true;

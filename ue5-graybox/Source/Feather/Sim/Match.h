@@ -68,6 +68,7 @@ public:
     Vec defaultAim(Side side,Shot shot) const;
     Vec serviceTarget() const;
     double speed(Side side) const;
+    bool canDash(Side side) const;
     double reach(Side side) const;
     bool reachable(Side side,Vec position) const;
     double idealTime(Side side,double around) const;

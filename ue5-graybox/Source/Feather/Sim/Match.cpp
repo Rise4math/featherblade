@@ -50,6 +50,10 @@ double Match::speed(Side side) const {
     double wind=side==Side::Near && s.blessing==Blessing::Wind ? cfg.windSpeed : 1;
     return cfg.runSpeed*wind*(1-cfg.fatigueSlow*(1-a.stamina/100))*(1-cfg.imbalanceSlow*(1-a.balance/100));
 }
+bool Match::canDash(Side side) const {
+    const auto& a=s.players[index(side)];
+    return s.phase==Phase::Rally && a.dashLock<=1/cfg.hz && a.stamina>=cfg.dashCost;
+}
 double Match::reach(Side side) const {
     auto& a=s.players[index(side)];
     return cfg.reach*(0.82+0.18*a.balance/100)+(a.dashLeft>0 ? cfg.dashReach : 0);
@@ -87,8 +91,9 @@ void Match::move(Side side,const Intent& input,double dt) {
     auto& a=s.players[index(side)];
     Vec dir=input.move.flat();
     if (dir.size()>1) dir=dir.unit();
+    const bool startDash=input.dash && canDash(side);
     a.dashLock=remaining(a.dashLock,dt); a.swingLock=remaining(a.swingLock,dt);
-    if (input.dash && a.dashLock==0 && a.stamina>=cfg.dashCost) {
+    if (startDash) {
         if (dir.flatSize()<0.05) dir=(s.ball.pos-a.pos).flat().unit();
         if (dir.flatSize()<0.05) dir={forward(side),0,0};
         a.dashDir=dir.unit(); a.dashLeft=cfg.dashDuration; a.dashLock=cfg.dashCooldown;
