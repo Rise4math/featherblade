@@ -201,6 +201,10 @@ private struct CourtScreen: View {
                             Rectangle().fill(cream.opacity(0.3)).frame(width: 1, height: 26)
                             score("对手", s.opponentScore, coral, !s.playerServing)
                         }.padding(.horizontal, 14).padding(.vertical, 6).background(ink.opacity(0.9))
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel("比分")
+                            .accessibilityValue(Text("我方 \(s.playerScore)，对手 \(s.opponentScore)"))
+                            .accessibilityIdentifier("match.score")
                         Spacer()
                         if s.rally > 0 { Text("\(s.rally) 拍").font(.subheadline.monospacedDigit().bold()).padding(9).background(ink.opacity(0.85)) }
                         Button { session.pause(true) } label: { Image(systemName: "pause.fill").frame(width: 44,height: 44).background(ink.opacity(0.85)) }.accessibilityLabel("暂停")
@@ -225,7 +229,7 @@ private struct CourtScreen: View {
                                 Text(s.message)
                                 Image(systemName: "chevron.right")
                             }.font(.headline).foregroundStyle(ink).padding(.horizontal, 20).frame(height: 46).background(mint)
-                        }
+                        }.accessibilityIdentifier("match.serve")
                     }
                 }.padding(.horizontal, 8).padding(.vertical, 6).foregroundStyle(cream)
                 if s.phase == .finished {

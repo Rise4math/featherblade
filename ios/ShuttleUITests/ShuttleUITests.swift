@@ -19,14 +19,22 @@ final class ShuttleUITests: XCTestCase {
         XCTAssertFalse(closeGuide.exists)
 
         enterCourt.tap()
-        let serve = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "发球")).firstMatch
+        let serve = app.buttons["match.serve"]
         XCTAssertTrue(serve.waitForExistence(timeout: 12))
+        let score = app.descendants(matching: .any)["match.score"].firstMatch
+        XCTAssertTrue(score.exists)
+        XCTAssertEqual(score.value as? String, "我方 0，对手 0")
         attachScreenshot("开球", app: app)
         serve.tap()
 
-        // An unattended rally ends after one point. This verifies the serve
-        // without trying to tap during a short, frame-dependent hit window.
-        XCTAssertTrue(app.staticTexts["01"].firstMatch.waitForExistence(timeout: 25))
+        // Wait for a nonzero score. Simulator snapshots can miss the first point.
+        let pointScored = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            guard let value = score.value as? String else { return false }
+            return !value.isEmpty && value != "我方 0，对手 0"
+        }, object: nil)
+        let scored = XCTWaiter.wait(for: [pointScored], timeout: 25)
+        if scored != .completed { attachScreenshot("得分等待超时", app: app) }
+        XCTAssertEqual(scored, .completed, "Expected a scored serve. Score: \(score.value ?? "unavailable")")
         let pause = app.buttons["暂停"]
         pause.tap()
         let resume = app.buttons["继续比赛"]
