@@ -69,6 +69,7 @@ public:
     Vec serviceTarget() const;
     double speed(Side side) const;
     bool canDash(Side side) const;
+    bool canSwing(Side side) const;
     double reach(Side side) const;
     bool reachable(Side side,Vec position) const;
     double idealTime(Side side,double around) const;
@@ -82,7 +83,7 @@ private:
     void setServe(Side server);
     bool perfectAt(Side side,double pressAt) const;
     void move(Side side,const Intent& input,double dt);
-    void swing(Side side,const Intent& input,double dt);
+    void swing(Side side,const Intent& input,double dt,bool canStart);
     void send(Side side,Vec velocity,Shot shot,EventKind kind,bool service=false);
     void returnBall(Side side);
     void scorePoint(Decision d);

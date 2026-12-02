@@ -54,6 +54,10 @@ bool Match::canDash(Side side) const {
     const auto& a=s.players[index(side)];
     return s.phase==Phase::Rally && a.dashLock<=1/cfg.hz && a.stamina>=cfg.dashCost;
 }
+bool Match::canSwing(Side side) const {
+    const auto& a=s.players[index(side)];
+    return s.phase==Phase::Rally && s.last!=side && a.swingLock<=1/cfg.hz && a.pending==Action::None;
+}
 double Match::reach(Side side) const {
     auto& a=s.players[index(side)];
     return cfg.reach*(0.82+0.18*a.balance/100)+(a.dashLeft>0 ? cfg.dashReach : 0);
@@ -164,10 +168,9 @@ void Match::returnBall(Side side) {
     else if (rescue) kind=EventKind::Rescue;
     send(side,v,shot,kind);
 }
-void Match::swing(Side side,const Intent& input,double dt) {
-    if (s.last==side) return;
+void Match::swing(Side side,const Intent& input,double dt,bool canStart) {
     auto& a=s.players[index(side)];
-    if (input.action!=Action::None && a.swingLock<=0 && a.pending==Action::None) {
+    if (input.action!=Action::None && canStart) {
         if (input.action==Action::Skill && a.ap<cfg.skillCost) { notices.push_back({EventKind::NeedAP,side}); return; }
         a.pending=input.action; a.queuedShot=input.shot; a.queuedAim=input.aim; a.pressAt=s.flightTime;
         a.bufferLeft=cfg.swingBuffer; a.swingLock=cfg.swingRecovery;
@@ -212,9 +215,10 @@ void Match::tick(const std::array<Intent,2>& inputs) {
         return;
     }
     if (s.phase!=Phase::Rally) return;
+    const Side receiver=other(s.last);
+    const bool canStartSwing=canSwing(receiver);
     for (Side side:{Side::Near,Side::Far}) move(side,inputs[index(side)],dt);
-    Side receiver=other(s.last);
-    swing(receiver,inputs[index(receiver)],dt);
+    swing(receiver,inputs[index(receiver)],dt,canStartSwing);
     // The last dash movement still extends reach for this step's swing.
     for (auto& a:s.players) a.dashLeft=remaining(a.dashLeft,dt);
     auto collision=advance(cfg,s.ball,dt);

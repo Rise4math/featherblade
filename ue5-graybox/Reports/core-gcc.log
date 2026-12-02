@@ -11,6 +11,7 @@ PASS precise counter, early and late windows, pressure, dash reach, stamina and 
 PASS dash reach lasts through the final movement step
 PASS AI recovers toward centre on a clearly wide return
 PASS AI dash requests respect the match cooldown
+PASS AI waits for swing recovery and returns the same shuttle
 PASS wind movement, thunder pressure and mirror AP on matched inputs
 PASS AP skill changed the point winner at seed=1 flight=0.360486 -> 0.251975 s
 runs=12 points=129 longest_rally=60 boss_transitions=6 expedition_wins=6 losses=6 perfect=120 rescues=117 skills=7 misses=1 dashes=35 attacks=944 rallies=375

@@ -77,7 +77,7 @@ Intent Bot::think(const Match& game,Difficulty difficulty) {
             hitAt-s.flightTime<=r.dashDuration+distance.flatSize()/game.speed(side)*0.5) {
             input.dash=true; dashed=true;
         }
-        if (s.flightTime>=hitAt) {
+        if (s.flightTime>=hitAt && game.canSwing(side)) {
             input.action=action; input.shot=shot; input.aim=aim; fired=true;
         }
     }

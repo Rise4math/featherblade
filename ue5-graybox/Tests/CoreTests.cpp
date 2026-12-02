@@ -292,6 +292,37 @@ void botDashCooldown(const Rules& base) {
     std::cout<<"PASS AI dash requests respect the match cooldown\n";
 }
 
+void botSwingCooldown(const Rules& base) {
+    auto rules=base;
+    rules.swingRecovery=2;
+    Match game(rules,1);
+    Bot near(Side::Near,102),far(Side::Far,212);
+    unsigned delayedReturn=0;
+    bool returnedAfterCooldown=false;
+    for (int step=0;step<80*rules.hz && !returnedAfterCooldown;++step) {
+        const auto& s=game.state();
+        if (s.phase==Phase::Won || s.phase==Phase::Lost) break;
+        if (s.phase==Phase::Blessing) {
+            check(game.choose(Blessing::Thunder),"could not continue swing cooldown fixture");
+            continue;
+        }
+        const bool rally=s.phase==Phase::Rally;
+        const auto& receiver=s.players[index(Side::Near)];
+        const std::array<Intent,2> inputs{near.think(game,Difficulty::Hard),far.think(game,Difficulty::Standard)};
+        if (rally && receiver.swingLock>0 && receiver.swingLock<=1/rules.hz && inputs[0].action!=Action::None)
+            delayedReturn=s.flightId;
+        game.tick(inputs);
+        if (!rally) continue;
+        for (Side side:{Side::Near,Side::Far}) {
+            if (inputs[index(side)].action!=Action::None)
+                check(emitted(game,EventKind::Windup,side),"AI attempted a swing before recovery ended");
+        }
+        if (delayedReturn && s.flightId==delayedReturn+1 && s.last==Side::Near) returnedAfterCooldown=true;
+    }
+    check(returnedAfterCooldown,"AI did not return the waiting shuttle when recovery ended");
+    std::cout<<"PASS AI waits for swing recovery and returns the same shuttle\n";
+}
+
 Match unlockBoss(const Rules& r) {
     Match game(r,1);
     Bot near(Side::Near,102),far(Side::Far,212);
@@ -506,6 +537,7 @@ int main(int argc,char** argv) {
         dashContactOnLastStep(r);
         botLeavesWideShot(r);
         botDashCooldown(r);
+        botSwingCooldown(r);
         blessings(r);
         skillOutcome(r);
         Totals a;
