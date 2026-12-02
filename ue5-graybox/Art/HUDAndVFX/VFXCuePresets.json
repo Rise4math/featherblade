@@ -59,7 +59,7 @@
       }
     },
     "Tape": {
-      "actorTargets": ["BP_ShuttleView", "BP_Court"],
+      "actorTargets": ["BP_ShuttleView", "BP_PlayerView", "BP_OpponentView"],
       "colorHex": "#E3E3D4",
       "ueLinear": [0.89, 0.89, 0.83, 1.0],
       "durationSec": 0.22,
@@ -70,7 +70,7 @@
       },
       "noVFXFallback": {
         "hudText": "TAPE CLIP",
-        "netHighlight": "Brief white tint pulse on net tape 160 ms",
+        "shuttleHighlight": "Brief white tint pulse on Shuttle at Event.Contact 160 ms",
         "skipParticles": true
       }
     },
