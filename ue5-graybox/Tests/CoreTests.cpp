@@ -57,9 +57,22 @@ void physics(const Rules& r) {
     check(paths[1].duration<paths[3].duration*.65 && paths[4].landing.x<paths[2].landing.x,"attack/net profiles overlap");
     Ball face{{-0.18,0,1},{110,0,-1}}; check(advance(r,face,1/r.hz).kind==Contact::Net && face.pos.x<0,"fast net tunnelling");
     Ball floor{{3,0,0.08},{9,0,-89}}; check(advance(r,floor,1/r.hz).kind==Contact::Ground && close(floor.pos.z,r.radius),"fast ground tunnelling");
-    Ball graze{{-0.12,0,r.netCentre+0.015},{40,0,-0.1}};
-    check(advance(r,graze,1/r.hz).kind==Contact::Tape,"tape contact lost");
-    auto tape=predict(r,graze); check(tape.end==Contact::Ground && tape.landing.x>0,"legal grazing shot ended at tape");
+    Ball graze{{-0.12,0,r.netCentre+0.015},{24,0,-0.1}};
+    const auto tape=predict(r,graze);
+    check(tape.clippedTape && tape.end==Contact::Ground && tape.landing.x>0 && inCourt(r,tape.landing),
+        "legal grazing shot ended at tape");
+    for (Side hitter : { Side::Near, Side::Far }) {
+        const double direction=forward(hitter);
+        const Ball slow{{-direction*0.05,0,r.netCentre+0.020},{direction*0.25,0,0}};
+        const auto caught=predict(r,slow);
+        check(caught.clippedTape && caught.end==Contact::Net,"slow grazing shot tunneled through the net");
+        check(caught.landing.x*direction<0 && close(caught.landing.z,r.netCentre-r.tapeBand),
+            "slow grazing shot stopped past the net entry side");
+        State rallied;
+        rallied.last=hitter;
+        const auto result=judge(r,rallied,caught.end,caught.landing);
+        check(result.reason==Fault::Net && result.winner==other(hitter),"stranded shuttle gave the hitter a point");
+    }
     Ball wide{{-0.18,r.netWidth+r.radius+0.02,1},{110,0,0}};
     check(advance(r,wide,1/r.hz).kind==Contact::None,"infinite net outside court");
     check(inCourt(r,{r.halfLength,-r.halfWidth,0}) && !inCourt(r,{r.halfLength+0.001,0,0}),"line ruling");

@@ -11,7 +11,7 @@ Ball freeStep(const Rules& r,const Ball& b,double dt) {
     Vec middle=b.vel+acceleration(r,b.vel)*(dt*0.5);
     return {b.pos+middle*dt,b.vel+acceleration(r,middle)*dt,b.ignoringTape};
 }
-// Clip a swept centre to each half of the finite, sloping net expanded by the shuttle radius.
+// Clip the swept centre against both halves of the finite, sloping net.
 bool clip(double start,double end,double& lo,double& hi) {
     if (start<=0 && end<=0) return true;
     if (start>0 && end>0) return false;
@@ -19,7 +19,7 @@ bool clip(double start,double end,double& lo,double& hi) {
     if (start>0) lo=std::max(lo,t); else hi=std::min(hi,t);
     return lo<=hi;
 }
-double netFraction(const Rules& r,Vec a,Vec b) {
+double netFraction(const Rules& r,Vec a,Vec b,double heightOffset) {
     double thickness=r.radius+r.netThickness*0.5;
     if (std::min(a.x,b.x)>thickness || std::max(a.x,b.x)<-thickness) return 2;
     double best=2, slope=(r.netPost-r.netCentre)/r.netWidth;
@@ -28,7 +28,7 @@ double netFraction(const Rules& r,Vec a,Vec b) {
         if (clip(a.x-thickness,b.x-thickness,lo,hi) && clip(-a.x-thickness,-b.x-thickness,lo,hi) &&
             clip(-sign*a.y,-sign*b.y,lo,hi) &&
             clip(sign*a.y-r.netWidth-r.radius,sign*b.y-r.netWidth-r.radius,lo,hi) &&
-            clip(a.z-r.netCentre-slope*sign*a.y-r.radius,b.z-r.netCentre-slope*sign*b.y-r.radius,lo,hi))
+            clip(a.z-r.netCentre-slope*sign*a.y-heightOffset,b.z-r.netCentre-slope*sign*b.y-heightOffset,lo,hi))
             best=std::min(best,lo);
     }
     return best;
@@ -64,13 +64,15 @@ Impact advance(const Rules& r,Ball& b,double dt) {
     if (b.ignoringTape && std::abs(b.pos.x)>r.radius+r.netThickness*0.5+1e-7) b.ignoringTape=false;
     Ball next=freeStep(r,b,dt);
     double floor=groundFraction(r,b.pos,next.pos);
-    double net=b.ignoringTape ? 2 : netFraction(r,b.pos,next.pos);
+    // Suppress repeated tape strikes while overlapping the net, but keep sweeping
+    // the solid area below the tape so a slow shuttle cannot drop through it.
+    double net=netFraction(r,b.pos,next.pos,b.ignoringTape ? -r.tapeBand : r.radius);
     if (floor>1 && net>1) { b=next; return {}; }
     double t=std::min(floor,net);
     b.pos=b.pos+(next.pos-b.pos)*t;
     b.vel=b.vel+(next.vel-b.vel)*t;
     if (floor<=net) { b.pos.z=r.radius; b.vel={}; return {Contact::Ground,t}; }
-    if (b.pos.z<netHeight(r,b.pos.y)-r.tapeBand || r.tapeSpeedKeep<=0) {
+    if (b.ignoringTape || b.pos.z<netHeight(r,b.pos.y)-r.tapeBand || r.tapeSpeedKeep<=0) {
         b.vel={}; return {Contact::Net,t};
     }
     b.ignoringTape=true;
