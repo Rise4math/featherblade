@@ -32,11 +32,12 @@
 - 物理使用米、秒和固定的重力加速度。中点积分单步最长为 1/180 秒，逐段检查触网和落地。AI 从预测轨迹中选择能赶到的击球点，并根据对手位置选择前后场和左右线路。
 - 游戏内音效本地合成，关键触球配合触觉反馈。球馆纹理与网格的再生成脚本位于 `ArtSource`。现有资源可直接用于构建。
 - Swift 6.1.3 的 Linux 回归测试覆盖了 640 条击球轨迹、触网和界线、终端速度、接球预测及 30/59/120 Hz 下的落点一致性。另以渲染替身驱动实际对局逻辑完成 200 场短局，检查换发、封顶、暂停与重开。
-- 当前交付经过 Swift 语法及 Xcode 工程结构检查。Apple SDK 构建、UI 测试、真机帧率与触控手感仍待 macOS 和 iPhone 环境验证。预览图使用工程网格离线渲染。
+- iPhone 16 模拟器已通过 Apple SDK 构建、对局规则测试和从进场到首分、暂停及返回主场的 UI 测试。真机帧率与触控手感仍待 iPhone 实测。[模拟器验收记录](https://github.com/Rise4math/featherblade/actions/runs/46869790614)
 
-工程根目录下可独立执行物理回归测试。
+从仓库根目录可独立执行物理回归测试。
 
 ```sh
+cd ios
 swiftc -O Shuttle/BadmintonPhysics.swift Tests/Physics/main.swift -o /tmp/featherblade-physics
 /tmp/featherblade-physics
 ```
