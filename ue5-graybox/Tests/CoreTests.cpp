@@ -45,7 +45,7 @@ void physics(const Rules& r) {
         for (double fps : {30.,60.,120.}) {
             Ball b=initial; FixedClock clock; Contact end=Contact::None; double age=0;
             for (int frame=0;frame<fps*r.maxFlight && end==Contact::None;++frame)
-                clock.frame(1/fps,r.hz,[&](){
+                clock.frame(1/fps,r.hz,[&](bool){
                     if (end!=Contact::None) return;
                     auto hit=advance(r,b,1/r.hz); age+=hit.fraction/r.hz;
                     if (hit.kind==Contact::Net || hit.kind==Contact::Ground) end=hit.kind;
@@ -86,9 +86,46 @@ void physics(const Rules& r) {
     check(judge(r,state,Contact::Ground,{r.serviceLine,0,0}).winner==Side::Near,"service lines");
     FixedClock clock;
     int steps=0;
-    for (double dt : {0.006,0.010,0.030,0.002,0.024,0.028}) clock.frame(dt,r.hz,[&]{++steps;});
+    for (double dt : {0.006,0.010,0.030,0.002,0.024,0.028}) clock.frame(dt,r.hz,[&](bool){++steps;});
     check(steps==static_cast<int>(.1*r.hz),"fractional frame time was lost");
     std::cout<<"PASS flight, cadence, sweep, tape and court rulings\n";
+}
+
+void inputBoundary(const Rules& r) {
+    Match game(r,1);
+    serve(game);
+    constexpr double frameDuration=0.1;
+    while (game.state().phase==Phase::Rally &&
+           (game.forecast().duration-game.state().flightTime>=0.095 ||
+            !game.reachable(Side::Far,game.state().ball.pos))) {
+        game.tick({});
+    }
+    check(game.state().phase==Phase::Rally,"missing late input fixture");
+    const auto press=stroke(game,Side::Far,Shot::Clear,Action::Swing);
+    Match onTime=game;
+    FixedClock regularClock;
+    regularClock.frame(1/r.hz,r.hz,[&](bool newest) {
+        onTime.tick({Intent{},newest ? press : Intent{}});
+    });
+    check(onTime.state().last==Side::Far,"input at the normal frame boundary was not consumed");
+
+    FixedClock lateClock;
+    int samples=0;
+    lateClock.frame(frameDuration,r.hz,[&](bool newest) {
+        if (newest) ++samples;
+        game.tick({Intent{},newest ? press : Intent{}});
+    });
+    check(samples==1,"late input was sampled more than once");
+    check(game.state().phase==Phase::Point && game.state().score[0]==1 && game.state().strokes==1,
+        "late press was applied to an earlier catch-up step");
+
+    FixedClock backlog;
+    samples=0;
+    backlog.frame(1.1,r.hz,[&](bool newest) { if (newest) ++samples; });
+    check(samples==0,"input was consumed before the step budget caught up");
+    backlog.frame(0,r.hz,[&](bool newest) { if (newest) ++samples; });
+    check(samples==1,"pending input was not consumed after clearing the backlog");
+    std::cout<<"PASS frame input boundary, late rally press, and catch-up budget\n";
 }
 
 struct TimingCases {
@@ -368,6 +405,7 @@ int main(int argc,char** argv) {
         Rules invalid;
         check(!readRules(data+"\nhz=0\n",invalid,error) && !readRules("hz=240",invalid,error),"invalid config accepted");
         physics(r);
+        inputBoundary(r);
         combat(r);
         blessings(r);
         skillOutcome(r);

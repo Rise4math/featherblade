@@ -176,17 +176,20 @@ void AFeatherMatchMode::Tick(float DeltaSeconds)
     {
         for (int32 Step = 0; Step < 128 && !Runtime->bSmokeFinished; ++Step)
         {
-            Simulate(nullptr, Aim);
+            Simulate(nullptr, Aim, false);
         }
     }
     else
     {
-        Runtime->Clock.frame(DeltaSeconds, Runtime->Game.rules().hz, [&] { Simulate(Controller, Aim); });
+        Runtime->Clock.frame(DeltaSeconds, Runtime->Game.rules().hz, [&](bool bNewestStep)
+        {
+            Simulate(Controller, Aim, bNewestStep);
+        });
     }
     SyncFrame(DeltaSeconds, Controller, Aim);
 }
 
-void AFeatherMatchMode::Simulate(AFeatherPlayerController* Controller, const FVector& Aim)
+void AFeatherMatchMode::Simulate(AFeatherPlayerController* Controller, const FVector& Aim, bool bSampleButtons)
 {
     auto& Run = *Runtime;
     auto& Game = Run.Game;
@@ -204,8 +207,11 @@ void AFeatherMatchMode::Simulate(AFeatherPlayerController* Controller, const FVe
         Player.move = {Move.X, Move.Y, 0};
         Player.shot = static_cast<feather::Shot>(Frame.Shot);
         Player.aim = ToSim(Aim);
-        Player.action = ToAction(Controller->TakeAction());
-        Player.dash = Controller->TakeDash();
+        if (bSampleButtons)
+        {
+            Player.action = ToAction(Controller->TakeAction());
+            Player.dash = Controller->TakeDash();
+        }
     }
     Game.tick({Player, Run.Opponent.think(Game, OpponentLevel)});
 

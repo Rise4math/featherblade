@@ -89,6 +89,7 @@ private:
 };
 
 // Carries fractional time and outstanding steps across render frames.
+// Only the newest due step can use buttons sampled at the end of the frame.
 class FixedClock {
     double accumulated{};
 public:
@@ -96,7 +97,10 @@ public:
         double dt=1/hz;
         accumulated+=std::max(0.,seconds);
         int budget=static_cast<int>(hz);
-        while (budget-->0 && accumulated+1e-12>=dt) { accumulated-=dt; step(); }
+        while (budget-->0 && accumulated+1e-12>=dt) {
+            accumulated-=dt;
+            step(accumulated+1e-12<dt);
+        }
     }
     void clear() { accumulated=0; }
 };

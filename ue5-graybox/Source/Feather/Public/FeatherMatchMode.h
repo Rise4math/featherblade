@@ -49,7 +49,7 @@ private:
     bool bSnapCamera = true;
 
     FVector MouseAim(AFeatherPlayerController* Controller) const;
-    void Simulate(AFeatherPlayerController* Controller, const FVector& Aim);
+    void Simulate(AFeatherPlayerController* Controller, const FVector& Aim, bool bSampleButtons);
     void DispatchEvents();
     void SyncFrame(float DeltaSeconds, AFeatherPlayerController* Controller, const FVector& Aim);
     void Follow(float DeltaSeconds, const FVector& PlayerPosition);
