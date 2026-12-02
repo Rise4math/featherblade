@@ -21,7 +21,7 @@ bash Scripts/build-mac.sh package
 bash Scripts/build-mac.sh smoke
 ```
 
-`package` 将 `FoldedFeather.app` 输出到 `BuildOutput/Mac`。打包成功后在 Finder 中双击该应用。 `smoke` 以无渲染模式启动已打包的应用，自动跑完一轮远征。构建、资产生成、打包与运行日志位于 `Saved/FeatherBuild`。
+`package` 将 `FoldedFeather.app` 输出到 `BuildOutput/Mac` 下的本轮目录。打包成功后在 Finder 中双击该应用。安装 Python 3.8 或更新版本的 Mac 可以用 `smoke` 无渲染运行最近一次成功打包的应用。也可传入 `bash Scripts/build-mac.sh smoke /path/to/FoldedFeather.app` 检验指定应用。每次运行记录独立日志，默认 120 秒超时，可通过 `FEATHER_SMOKE_TIMEOUT` 调整。日志位于 `Saved/FeatherBuild`。
 
 ## 操作
 
@@ -51,6 +51,7 @@ Mac 触控板需要启用辅助点按才能发出鼠标右键。键位通过 `Co
 ```bash
 bash Scripts/test-core.sh
 FEATHER_SANITIZE=1 bash Scripts/test-core.sh
+python3 Tests/SmokeAppTests.py
 ```
 
 独立测试与 UE 客户端编译同一份 C++ 物理、判定和 AI 源码，并读取同一份 `Content/Rules/Graybox.ini`。

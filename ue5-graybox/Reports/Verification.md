@@ -12,6 +12,7 @@
 | `FEATHER_SANITIZE=1 bash Scripts/test-core.sh` | AddressSanitizer 和 UndefinedBehaviorSanitizer 运行通过 |
 | C++20 `-fno-exceptions -fno-rtti -fsyntax-only` | 仿真翻译单元通过 |
 | 项目 JSON 与 shell 语法 | 通过 |
+| 打包应用的冒烟启动器 | Linux 夹具测试通过。运行结果使用独立日志，拒绝沿用旧的成功记录、异常退出和超时 |
 | UE 编辑器编译、资产保存、Mac 打包与图形客户端启动 | 环境阻塞，待执行 |
 
 日志见 [core-gcc.log](core-gcc.log)、[core-sanitized.log](core-sanitized.log)、[macos-preflight.log](macos-preflight.log)。
@@ -34,7 +35,7 @@
 ## Mac 验收步骤
 
 1. 执行 `bash Scripts/build-mac.sh package`。确认编辑器和游戏目标编译通过，生成的 `Graybox.umap` 与表现蓝图能加载，并出现 `FoldedFeather.app`。
-2. 执行 `bash Scripts/build-mac.sh smoke`。确认打包游戏实际启动，日志包含 `[FeatherSmoke] PASS` 和多拍、Boss 对局记录。
+2. 运行 `bash Scripts/build-mac.sh smoke`。确认脚本报告本轮启动的应用和独立日志，日志包含 `[FeatherSmoke] PASS` 和多拍、Boss 对局记录。
 3. 从 Finder 启动 `.app`。检查鼠标瞄准、镜头、全部球种和键盘动作，完成连续多拍。验证暂停/继续、落点提示切换、精准反击和 AP 消耗。
 4. 打完普通对手、选择祝福、验证 Boss 两阶段与胜负重开。检查窗口缩放和 Mac 触控板次键。把日志和实测缺陷补到报告，修复后复测，通过后冻结 V0.1。
 

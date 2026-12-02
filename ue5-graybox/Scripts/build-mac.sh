@@ -2,7 +2,7 @@
 set -euo pipefail
 
 usage() {
-  printf '%s\n' 'Usage: bash Scripts/build-mac.sh [doctor|prepare|editor|play|package|smoke]' \
+  printf '%s\n' 'Usage: bash Scripts/build-mac.sh [doctor|prepare|editor|play|package|smoke [path/to/FoldedFeather.app]]' \
     'Set UE_ROOT to the installed UE folder if it differs from /Users/Shared/Epic Games/UE_5.6.'
 }
 
@@ -13,11 +13,25 @@ case "$mode" in
   *) usage >&2; exit 2 ;;
 esac
 if [[ "$(uname -s)" != Darwin ]]; then
-  printf 'Mac build unavailable on %s (%s). Use a Mac with UE5 and Xcode.\n' "$(uname -s)" "$(uname -m)" >&2
+  printf 'Mac build unavailable on %s (%s). Use a Mac with UE5 and Xcode for builds.\n' "$(uname -s)" "$(uname -m)" >&2
   exit 3
 fi
 
 project_dir="$(cd "$(dirname "$0")/.." && pwd)"
+logs="$project_dir/Saved/FeatherBuild"
+if [[ "$mode" == smoke ]]; then
+  app="${2:-}"
+  if [[ -z "$app" && -s "$logs/latest-package.txt" ]]; then
+    IFS= read -r app < "$logs/latest-package.txt"
+  fi
+  if [[ -z "$app" ]]; then
+    printf 'Run package first or give smoke the archived .app path.\n' >&2
+    exit 6
+  fi
+  exec python3 "$project_dir/Scripts/run-app-smoke.py" "$app" "$logs" \
+    --timeout "${FEATHER_SMOKE_TIMEOUT:-120}"
+fi
+
 project="$project_dir/FoldedFeather.uproject"
 engine="${UE_ROOT:-/Users/Shared/Epic Games/UE_5.6}"
 editor_app="$engine/Engine/Binaries/Mac/UnrealEditor.app"
@@ -25,7 +39,6 @@ editor="$editor_app/Contents/MacOS/UnrealEditor"
 build="$engine/Engine/Build/BatchFiles/Mac/Build.sh"
 uat="$engine/Engine/Build/BatchFiles/RunUAT.sh"
 version="$engine/Engine/Build/Build.version"
-logs="$project_dir/Saved/FeatherBuild"
 archive="$project_dir/BuildOutput/Mac"
 
 sw_vers
@@ -62,11 +75,6 @@ prepare() {
   fi
 }
 
-find_app() {
-  if [[ ! -d "$archive" ]]; then return; fi
-  /usr/bin/find "$archive" -type d -name FoldedFeather.app -print -quit
-}
-
 case "$mode" in
   prepare) prepare ;;
   editor)
@@ -79,24 +87,19 @@ case "$mode" in
     ;;
   package)
     prepare
+    mkdir -p "$archive"
+    package_dir="$(mktemp -d "$archive/build.XXXXXX")"
     /bin/bash "$uat" BuildCookRun "-project=$project" -platform=Mac -clientconfig=Development \
-      -build -cook -map=Graybox -stage -pak -package -archive "-archivedirectory=$archive" \
+      -build -cook -map=Graybox -stage -pak -package -archive "-archivedirectory=$package_dir" \
       -unattended -nop4 -utf8output 2>&1 | tee "$logs/package.log"
-    app="$(find_app)"
-    if [[ -z "$app" ]]; then printf 'Packaging did not produce FoldedFeather.app\n' >&2; exit 6; fi
-    printf 'Mac application: %s\n' "$app"
-    ;;
-  smoke)
-    app="$(find_app)"
-    if [[ -z "$app" ]]; then printf 'Run the package mode before smoke.\n' >&2; exit 6; fi
-    exe_name="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")"
-    exe="$app/Contents/MacOS/$exe_name"
-    "$exe" -FeatherAuto -FeatherSeed=1 -unattended -nullrhi -nosound -nosplash \
-      -stdout -FullStdOutLogOutput "-abslog=$logs/smoke-engine.log" 2>&1 | tee "$logs/smoke.log"
-    if [[ ! -f "$logs/smoke-engine.log" ]] ||
-      ! /usr/bin/fgrep -q '[FeatherSmoke] PASS ' "$logs/smoke-engine.log"; then
-      printf 'No successful expedition marker in %s/smoke-engine.log\n' "$logs" >&2
-      exit 7
+    app="$(/usr/bin/find "$package_dir" -type d -name FoldedFeather.app -print -quit)"
+    if [[ -z "$app" || ! -s "$app/Contents/Info.plist" ]]; then
+      printf 'Packaging did not produce FoldedFeather.app in %s.\n' "$package_dir" >&2
+      exit 6
     fi
+    pointer="$(mktemp "$logs/latest-package.XXXXXX")"
+    printf '%s\n' "$app" > "$pointer"
+    mv "$pointer" "$logs/latest-package.txt"
+    printf 'Mac application: %s\n' "$app"
     ;;
 esac
