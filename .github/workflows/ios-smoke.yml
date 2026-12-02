@@ -1,6 +1,15 @@
 name: iOS simulator smoke test
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    paths:
+      - ios/**
+      - .github/workflows/ios-smoke.yml
+  pull_request:
+    paths:
+      - ios/**
+      - .github/workflows/ios-smoke.yml
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,7 +24,7 @@ jobs:
       run:
         working-directory: ios
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Verify shuttle aerodynamics
         run: |
           xcrun --sdk macosx swiftc -O Shuttle/BadmintonPhysics.swift Tests/Physics/main.swift -o "$RUNNER_TEMP/flight-tests"
