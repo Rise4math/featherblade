@@ -8,6 +8,7 @@ shot 4: speed=2.81437 m/s apex=1.72275 m net=1.62501 m landing=0.800003 m time=0
 PASS flight, cadence, sweep, tape and court rulings
 PASS frame input boundary, late rally press, and catch-up budget
 PASS precise counter, early and late windows, pressure, dash reach, stamina and AP guard
+PASS dash reach lasts through the final movement step
 PASS AI recovers toward centre on a clearly wide return
 PASS AI dash requests respect the match cooldown
 PASS wind movement, thunder pressure and mirror AP on matched inputs

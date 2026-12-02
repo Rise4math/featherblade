@@ -108,7 +108,6 @@ void Match::move(Side side,const Intent& input,double dt) {
     a.pos.x=-forward(side)*bounded(-forward(side)*a.pos.x,cfg.netClearance,back);
     a.pos.y=bounded(a.pos.y,-cfg.halfWidth-cfg.runOff,cfg.halfWidth+cfg.runOff);
     a.velocity=(a.pos-before)*(1/dt);
-    a.dashLeft=remaining(a.dashLeft,dt);
     double effort=bounded(a.velocity.flatSize()/cfg.runSpeed,0,1);
     a.stamina=meter(a.stamina+dt*(cfg.staminaRegen*(1-effort)-cfg.moveDrain*effort));
     double recovery=side==Side::Near && s.blessing==Blessing::Wind ? cfg.windRecovery : 1;
@@ -216,6 +215,8 @@ void Match::tick(const std::array<Intent,2>& inputs) {
     for (Side side:{Side::Near,Side::Far}) move(side,inputs[index(side)],dt);
     Side receiver=other(s.last);
     swing(receiver,inputs[index(receiver)],dt);
+    // The last dash movement still extends reach for this step's swing.
+    for (auto& a:s.players) a.dashLeft=remaining(a.dashLeft,dt);
     auto collision=advance(cfg,s.ball,dt);
     s.flightTime+=dt*collision.fraction;
     if (collision.kind==Contact::Tape) notices.push_back({EventKind::Tape,s.last});

@@ -222,6 +222,26 @@ void combat(const Rules& r) {
     std::cout<<"PASS precise counter, early and late windows, pressure, dash reach, stamina and AP guard\n";
 }
 
+void dashContactOnLastStep(const Rules& r) {
+    Match game(r,41);
+    serve(game);
+    for (int step=0;step<137;++step) game.tick({});
+    Intent dash;
+    dash.move={-1,1,0};
+    dash.dash=true;
+    game.tick({Intent{},dash});
+
+    const double dt=1/r.hz;
+    while (game.state().phase==Phase::Rally && game.state().players[1].dashLeft>dt) game.tick({});
+    const auto& far=game.state().players[index(Side::Far)];
+    check(game.state().phase==Phase::Rally && far.dashLeft>0,"fixture did not reach the final dash step");
+    game.tick({Intent{},stroke(game,Side::Far,Shot::Drive,Action::Swing)});
+    check(close(far.velocity.flatSize(),r.dashSpeed),"fixture did not move at dash speed");
+    check(emitted(game,EventKind::DashRescue,Side::Far),"dash reach expired before the last step's swing");
+    check(far.dashLeft==0,"dash reach carried over into the next step");
+    std::cout<<"PASS dash reach lasts through the final movement step\n";
+}
+
 void botLeavesWideShot(const Rules& r) {
     Match game=timingCases(r).centre;
     auto wide=stroke(game,Side::Far,Shot::Clear,Action::Counter);
@@ -483,6 +503,7 @@ int main(int argc,char** argv) {
         physics(r);
         inputBoundary(r);
         combat(r);
+        dashContactOnLastStep(r);
         botLeavesWideShot(r);
         botDashCooldown(r);
         blessings(r);
