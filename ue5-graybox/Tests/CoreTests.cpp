@@ -81,6 +81,9 @@ void physics(const Rules& r) {
     check(paths[0].apex>paths[2].apex+1 && paths[0].duration>paths[3].duration,"clear lacks height and recovery time");
     check(paths[1].duration<paths[3].duration*.65 && paths[4].landing.x<paths[2].landing.x,"attack/net profiles overlap");
     Ball face{{-0.18,0,1},{110,0,-1}}; check(advance(r,face,1/r.hz).kind==Contact::Net && face.pos.x<0,"fast net tunnelling");
+    Ball low{{-0.05,0,0.07},{10,0,0}};
+    check(advance(r,low,1/r.hz).kind==Contact::Net && low.pos.z<0.1,
+        "fixture did not reproduce net contact below the old landing sound cutoff");
     Ball floor{{3,0,0.08},{9,0,-89}}; check(advance(r,floor,1/r.hz).kind==Contact::Ground && close(floor.pos.z,r.radius),"fast ground tunnelling");
     Ball graze{{-0.12,0,r.netCentre+0.015},{24,0,-0.1}};
     const auto tape=predict(r,graze);
@@ -209,6 +212,58 @@ TimingCases timingCases(const Rules& r) {
     return { *early,*centre,*late,*dash };
 }
 
+void checkPointCue(const Match& game,Contact contact,Fault fault,Side winner) {
+    const auto& s=game.state();
+    check(s.phase==Phase::Point && s.fault==fault && s.pointWinner==winner,"unexpected point ruling");
+    const auto& events=game.events();
+    const auto isPoint=[](const Event& event){return event.kind==EventKind::Point;};
+    check(std::count_if(events.begin(),events.end(),isPoint)==1,"expected one point cue");
+    const auto& event=*std::find_if(events.begin(),events.end(),isPoint);
+    check(event.side==winner && event.pointContact==contact,"point cue reported the wrong contact or winner");
+    check((event.position-s.ball.pos).size()<1e-8 && (event.velocity-s.ball.vel).size()<1e-8,
+        "point cue did not capture the final shuttle transform");
+}
+
+void pointCues(const Rules& r) {
+    const auto finishFlight=[](Match& game) {
+        const auto& rules=game.rules();
+        for (int step=0;step<=rules.hz*rules.maxFlight && game.state().phase==Phase::Rally;++step)
+            game.tick({});
+    };
+
+    Match inside(r,41);
+    serve(inside);
+    finishFlight(inside);
+    checkPointCue(inside,Contact::Ground,Fault::Inside,Side::Near);
+
+    auto netRules=r;
+    netRules.serveAngle=5;
+    Match net(netRules,41);
+    serve(net);
+    finishFlight(net);
+    checkPointCue(net,Contact::Net,Fault::Net,Side::Far);
+
+    auto timeoutRules=r;
+    timeoutRules.drag=0;
+    timeoutRules.maxFlight=3;
+    timeoutRules.weakError=0;
+    timeoutRules.shots[index(Shot::Clear)].angle=80;
+    Match timeout(timeoutRules,41);
+    serve(timeout);
+    for (int step=0;step<=timeoutRules.hz*timeoutRules.maxFlight && timeout.state().phase==Phase::Rally;++step) {
+        if (timeout.counterReady(Side::Far)) break;
+        timeout.tick({});
+    }
+    auto clear=stroke(timeout,Side::Far,Shot::Clear,Action::Counter);
+    clear.aim.x=-r.halfLength;
+    timeout.tick({Intent{},clear});
+    check(timeout.state().last==Side::Far && timeout.forecast().end==Contact::None,"fixture did not produce a long return");
+    finishFlight(timeout);
+    checkPointCue(timeout,Contact::None,Fault::Out,Side::Near);
+    check(timeout.state().ball.pos.z>r.radius,"timed-out shot already reached the floor");
+    std::cout<<"PASS point cues distinguish ground, net and flight timeout\n";
+}
+
 void combat(const Rules& r) {
     auto [early,centre,late,outside]=timingCases(r);
     auto counter=stroke(centre,Side::Far,Shot::Drive,Action::Counter);
@@ -286,6 +341,7 @@ void botLeavesWideShot(const Rules& r) {
     }
     check(game.state().phase==Phase::Point && game.state().score[index(Side::Near)]==1 && game.state().fault==Fault::Out,
         "wide return did not score for the receiver");
+    checkPointCue(game,Contact::Ground,Fault::Out,Side::Near);
     std::cout<<"PASS AI recovers toward centre on a clearly wide return\n";
 }
 
@@ -531,6 +587,8 @@ void tournament(const Rules& r,Totals& all,unsigned seed,Difficulty nearLevel,Di
         }
         pointsBefore=s.score;
         all.maxRally=std::max(all.maxRally,static_cast<int>(s.strokes));
+        if (s.phase==Phase::Blessing || s.phase==Phase::Won || s.phase==Phase::Lost)
+            check(emitted(game,EventKind::MatchEnd,s.pointWinner),"end-of-match transition is missing its cue");
         if (s.phase==Phase::Blessing) {
             check(!choiceMade && !game.choose(Blessing::None),"invalid blessing accepted");
             auto choice=static_cast<Blessing>(1+(seed%3));
@@ -561,6 +619,7 @@ int main(int argc,char** argv) {
         physics(r);
         inputBoundary(r);
         tapeCue(r);
+        pointCues(r);
         combat(r);
         dashContactOnLastStep(r);
         botLeavesWideShot(r);

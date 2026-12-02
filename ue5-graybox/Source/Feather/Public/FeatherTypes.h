@@ -65,4 +65,6 @@ struct FFeatherPresentationEvent
     UPROPERTY(BlueprintReadOnly, Category="Feather") bool bPlayer = true;
     UPROPERTY(BlueprintReadOnly, Category="Feather") FVector Contact = FVector::ZeroVector;
     UPROPERTY(BlueprintReadOnly, Category="Feather") FVector Velocity = FVector::ZeroVector;
+    UPROPERTY(BlueprintReadOnly, Category="Feather") EFeatherPhase Phase = EFeatherPhase::LoadError;
+    UPROPERTY(BlueprintReadOnly, Category="Feather") bool bLanded = false;
 };

@@ -248,15 +248,18 @@ void AFeatherMatchMode::DispatchEvents()
 {
     using EC = EFeatherCue;
     const auto& Game = Runtime->Game;
+    const auto Phase = static_cast<EFeatherPhase>(Game.state().phase);
     for (const auto& Notice : Game.events())
     {
         FFeatherPresentationEvent Event;
         Event.Cue = static_cast<EFeatherCue>(Notice.kind);
         Event.Shot = static_cast<EFeatherShot>(Notice.shot);
         Event.bPlayer = Notice.side == feather::Side::Near;
+        Event.Phase = Phase;
+        Event.bLanded = Notice.pointContact == feather::Contact::Ground;
         const bool bContact = IsBallContact(Event.Cue);
         const bool bAthlete = Event.Cue == EC::Windup || Event.Cue == EC::Dash;
-        const bool bHasNoticeTransform = bContact || bAthlete || Event.Cue == EC::Tape;
+        const bool bHasNoticeTransform = bContact || bAthlete || Event.Cue == EC::Tape || Event.Cue == EC::Point;
         Event.Contact = ToUU(bHasNoticeTransform ? Notice.position : Game.state().ball.pos);
         Event.Velocity = ToUU(bHasNoticeTransform ? Notice.velocity : Game.state().ball.vel);
         (Event.bPlayer ? PlayerView : OpponentView)->Notify(Event);

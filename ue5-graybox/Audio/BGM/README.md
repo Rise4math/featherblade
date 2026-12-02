@@ -26,8 +26,10 @@ GitHub Actions 的 `graybox-audio-wavs` 产物按 `BGM/` 和 `SFX/` 存放试听
 | `BGM_Normal_Match_Loop.wav` | `Phase::Serve/Rally` (`!bBoss`) | 124 BPM · 4/4 · D Dorian | `0` → `743,226` (`15.4839 s`) | 每 4 拍 | `Audition/*_3xLoop.wav` (`46.45 s`) + `Stems/*_{pad,bass,arp,perc}.wav` |
 | `BGM_Boss_Phase1_Loop.wav` | `bBoss && !bBossPhase2` | 132 BPM · 4/4 · E Phrygian | `0` → `698,182` (`14.5455 s`) | 每 2 拍 | `Audition/*_3xLoop.wav` (`43.64 s`) + `Stems/*_{pad,bass,arp,perc}.wav` |
 | `BGM_Boss_Phase2_Loop.wav` | `OnFeatherCue(BossPhase)` | 144 BPM · 4/4 · E Harmonic Minor | `0` → `640,000` (`13.3333 s`) | 每 1 拍 | `Audition/*_3xLoop.wav` (`40.00 s`) + `Stems/*_{pad,bass,arp,perc}.wav` |
-| `BGM_Stinger_Victory.wav` | `OnFeatherCue(MatchEnd)` (`Won`) | 124 BPM · 4/4 · D Major | 非循环 (`4.5210 s`) | 立即触发 | 主轨 |
-| `BGM_Stinger_Defeat.wav` | `OnFeatherCue(MatchEnd)` (`Lost`) | 108 BPM · 4/4 · D Minor | 非循环 (`5.0944 s`) | 立即触发 | 主轨 |
+| `BGM_Stinger_Victory.wav` | `OnFeatherCue(MatchEnd)` 且 `Event.Phase == Won` | 124 BPM · 4/4 · D Major | 非循环 (`4.5210 s`) | 立即触发 | 主轨 |
+| `BGM_Stinger_Defeat.wav` | `OnFeatherCue(MatchEnd)` 且 `Event.Phase == Lost` | 108 BPM · 4/4 · D Minor | 非循环 (`5.0944 s`) | 立即触发 | 主轨 |
+
+赢得第一场后，`MatchEnd` 对应 `Event.Phase == Blessing`。
 
 ## 数值检测 vs. 人工听感验收（严格区分）
 

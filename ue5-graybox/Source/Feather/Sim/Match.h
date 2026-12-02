@@ -17,6 +17,7 @@ struct Event {
     Side side;
     Shot shot{Shot::Clear};
     Vec position{}, velocity{};
+    Contact pointContact{Contact::None};
 };
 struct Intent {
     Vec move{}, aim{};
@@ -86,7 +87,7 @@ private:
     void swing(Side side,const Intent& input,double dt,bool canStart);
     void send(Side side,Vec velocity,Shot shot,EventKind kind,bool service=false);
     void returnBall(Side side);
-    void scorePoint(Decision d);
+    void scorePoint(Decision d,Contact contact);
     void nextPoint();
 };
 

@@ -182,10 +182,10 @@ void Match::swing(Side side,const Intent& input,double dt,bool canStart) {
     a.bufferLeft=remaining(a.bufferLeft,dt);
     if (a.bufferLeft==0) { a.pending=Action::None; notices.push_back({EventKind::Miss,side}); }
 }
-void Match::scorePoint(Decision d) {
+void Match::scorePoint(Decision d,Contact contact) {
     s.pointWinner=d.winner; s.fault=d.reason; ++s.score[index(d.winner)];
     s.phase=Phase::Point; s.phaseTime=0;
-    notices.push_back({EventKind::Point,d.winner});
+    notices.push_back({EventKind::Point,d.winner,Shot::Clear,s.ball.pos,s.ball.vel,contact});
 }
 void Match::nextPoint() {
     if (s.score[index(s.pointWinner)]>=cfg.pointsToWin) {
@@ -224,7 +224,10 @@ void Match::tick(const std::array<Intent,2>& inputs) {
     auto collision=advance(cfg,s.ball,dt);
     s.flightTime+=dt*collision.fraction;
     if (const auto& tape=collision.tape) notices.push_back({EventKind::Tape,s.last,Shot::Clear,tape->pos,tape->vel});
-    if (collision.kind==Contact::Ground || collision.kind==Contact::Net) scorePoint(judge(cfg,s,collision.kind,s.ball.pos));
-    else if (s.flightTime>=cfg.maxFlight) scorePoint({other(s.last),Fault::Out});
+    if (collision.kind==Contact::Ground || collision.kind==Contact::Net) {
+        scorePoint(judge(cfg,s,collision.kind,s.ball.pos),collision.kind);
+    } else if (s.flightTime>=cfg.maxFlight) {
+        scorePoint({other(s.last),Fault::Out},Contact::None);
+    }
 }
 }

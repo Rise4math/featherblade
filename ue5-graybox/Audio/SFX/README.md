@@ -29,7 +29,7 @@ python3 ue5-graybox/Audio/SFX/render_sfx.py --write-baseline
 | `SFX_Rescue_01..02.wav` (×2) | Mono · `SFX_3D` | `0.88` / `0.96–1.04` | `OnFeatherCue`：`Cue == Rescue \|\| DashRescue` |
 | `SFX_Dash_01..02.wav` (×2) | Mono · `SFX_3D` | `0.80` / `0.95–1.05` | `OnFeatherCue`：`Cue == Dash` |
 | `SFX_Tape_01..02.wav` (×2) | Mono · `SFX_3D` | `0.85` / `0.97–1.03` | `OnFeatherCue`：`Cue == Tape` |
-| `SFX_Landing_01..02.wav` (×2) | Mono · `SFX_3D` | `0.78` / `0.95–1.05` | **落地专用（与得分 UI 分离）**：`Cue == Point` 且非触网失分（`Fault != Fault::Net`，当前蓝图侧可用 `Event.Contact.Z <= 10.0 cm` 区分地面触点与球网高度，或后续在 `FFeatherPresentationEvent` 暴露 `Fault`） |
+| `SFX_Landing_01..02.wav` (×2) | Mono · `SFX_3D` | `0.78` / `0.95–1.05` | `OnFeatherCue` 触发条件为 `Cue == Point && Event.bLanded`，音源位置取 `Event.Contact` |
 | `SFX_Point_Win.wav` | Stereo · `SFX_UI` | `0.85` / `1.00` | **得分 UI**：`OnFeatherCue`：`Cue == Point && Event.bPlayer == true`（覆盖所有合法得分与对手犯规） |
 | `SFX_Point_Lose.wav` | Stereo · `SFX_UI` | `0.82` / `1.00` | **失分 UI**：`OnFeatherCue`：`Cue == Point && Event.bPlayer == false` |
 | `SFX_Blessing_Confirm.wav` | Stereo · `SFX_UI` | `0.88` / `1.00` | **非 `EFeatherCue`**：接入 `AFeatherMatchMode::Select()` 中 `Phase == Blessing && Game.choose(...) == true` 成功分支 |

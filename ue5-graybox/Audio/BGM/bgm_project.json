@@ -55,7 +55,7 @@
     {
       "id": "stinger_victory",
       "file": "BGM_Stinger_Victory.wav",
-      "trigger": "OnFeatherCue(MatchEnd) && Phase == Won",
+      "trigger": "OnFeatherCue(MatchEnd) && Event.Phase == Won",
       "bpm": 124,
       "timeSignature": "4/4",
       "bars": 2,
@@ -65,7 +65,7 @@
     {
       "id": "stinger_defeat",
       "file": "BGM_Stinger_Defeat.wav",
-      "trigger": "OnFeatherCue(MatchEnd) && Phase == Lost",
+      "trigger": "OnFeatherCue(MatchEnd) && Event.Phase == Lost",
       "bpm": 108,
       "timeSignature": "4/4",
       "bars": 2,

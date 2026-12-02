@@ -16,6 +16,7 @@
 
 - `OnAthleteFrame(Velocity, Balance)` 可驱动跑步混合树、制动和失衡姿态。世界速度单位为厘米每秒。塔守的角色朝向本地 +X，实例放置时整体转 180 度面对玩家。
 - 角色和羽毛球的 `OnFeatherCue(Event)` 可触发蒙太奇、音效与 Niagara。事件提供 `Cue`、`Shot`、`bPlayer`、世界 `Contact` 和世界 `Velocity`。触球事件数据取自击球当步。`Tape` 提供擦网瞬间的球心和减速后的速度。`Windup` 和 `Dash` 提供球员位置与速度。
+- `Event.Phase` 是触发事件的仿真步结束时的比赛阶段。`MatchEnd` 可按 `Blessing`、`Won` 或 `Lost` 切换配乐。`Point` 携带计分时的球心与速度，并通过 `Event.bLanded` 标识触地。界内和界外落地都可触发落地音效。
 - `GetFeatherFrame()` 提供比分、体能、重心、AP、预测落点、当前球种和阶段。新的 HUD 可按这些字段表现。
 - `Windup`、`Hit`、`Perfect`、`Rescue`、`DashRescue`、`Skill`、`Tape`、`Point`、`BossPhase` 可用作第一轮美术交接事件。`Perfect` 与 `Skill` 可以各有独立出拍和球迹反馈。
 
