@@ -1,0 +1,142 @@
+{
+  "project": "Folded Feather: Tower of the Lost Wind",
+  "version": "0.1.0",
+  "issue": 5,
+  "units": "UE5 centimeters (core simulation uses SI meters)",
+  "palette": {
+    "surroundFloor": {
+      "hex": "#1A242B",
+      "ueLinear": [0.10, 0.14, 0.17, 1.0],
+      "roughness": 0.90,
+      "metallic": 0.0,
+      "role": "Out-of-court run-off backdrop"
+    },
+    "courtNear": {
+      "hex": "#144042",
+      "ueLinear": [0.08, 0.25, 0.26, 1.0],
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "role": "Player half (-X), matte anti-glare"
+    },
+    "courtFar": {
+      "hex": "#1F4D4A",
+      "ueLinear": [0.12, 0.30, 0.29, 1.0],
+      "roughness": 0.80,
+      "metallic": 0.0,
+      "role": "Opponent half (+X), slight value separation"
+    },
+    "courtLine": {
+      "hex": "#DBE0C7",
+      "ueLinear": [0.86, 0.88, 0.78, 1.0],
+      "roughness": 0.65,
+      "metallic": 0.0,
+      "role": "4 cm court boundary & service lines"
+    },
+    "netMesh": {
+      "hex": "#576369",
+      "ueLinear": [0.34, 0.39, 0.41, 1.0],
+      "roughness": 0.75,
+      "metallic": 0.05,
+      "role": "Low-glare net body & posts"
+    },
+    "netTape": {
+      "hex": "#E3E3D4",
+      "ueLinear": [0.89, 0.89, 0.83, 1.0],
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "role": "4.5 cm high-visibility net top tape"
+    },
+    "playerPrimary": {
+      "hex": "#4AC0E5",
+      "ueColor255": [74, 192, 229],
+      "ueLinear": [0.068, 0.527, 0.784, 1.0],
+      "roughness": 0.52,
+      "metallic": 0.08,
+      "shapeCode": "upward-chevron-slim",
+      "role": "Player fighter & HUD accent"
+    },
+    "challengerPrimary": {
+      "hex": "#EF7A59",
+      "ueColor255": [239, 122, 89],
+      "ueLinear": [0.863, 0.195, 0.099, 1.0],
+      "roughness": 0.54,
+      "metallic": 0.10,
+      "shapeCode": "diamond-angular",
+      "role": "Normal opponent"
+    },
+    "bossPhase1": {
+      "hex": "#E8563F",
+      "accentHex": "#D4A24C",
+      "ueLinear": [0.807, 0.093, 0.050, 1.0],
+      "roughness": 0.45,
+      "metallic": 0.25,
+      "shapeCode": "winged-crown-hex",
+      "role": "Tower Keeper Phase I"
+    },
+    "bossPhase2": {
+      "hex": "#FF3B30",
+      "emissiveHex": "#FFC247",
+      "ueLinear": [1.0, 0.044, 0.029, 1.0],
+      "emissiveStrength": 2.4,
+      "roughness": 0.35,
+      "metallic": 0.35,
+      "shapeCode": "flared-wing-crest-double-ring",
+      "role": "Tower Keeper Phase II (score >= 4)"
+    },
+    "imbalanceTint": {
+      "hex": "#5E473D",
+      "ueLinear": [0.37, 0.28, 0.24, 1.0],
+      "role": "Low-balance lerp target in FeatherViews.cpp"
+    },
+    "shuttleCork": {
+      "hex": "#F7FAF8",
+      "ueLinear": [0.94, 0.97, 0.96, 1.0],
+      "emissiveStrength": 0.35,
+      "roughness": 0.40,
+      "role": "High-readability shuttlecock"
+    },
+    "aimMarker": {
+      "hex": "#26B8F2",
+      "ueLinear": [0.15, 0.72, 0.95, 1.0],
+      "shapeCode": "solid-dot-with-thin-ring",
+      "role": "Mouse aim point on opponent half"
+    },
+    "landingIn": {
+      "hex": "#FFC221",
+      "ueLinear": [1.0, 0.76, 0.13, 1.0],
+      "shapeCode": "solid-double-ring",
+      "role": "Predicted legal landing inside singles lines"
+    },
+    "landingOut": {
+      "hex": "#FC4730",
+      "ueLinear": [0.99, 0.28, 0.19, 1.0],
+      "shapeCode": "dashed-ring-with-cross",
+      "role": "Predicted out-of-bounds landing"
+    },
+    "counterMint": {
+      "hex": "#70FFB8",
+      "ueLinear": [0.44, 1.0, 0.72, 1.0],
+      "shapeCode": "diamond-reticle-pulse",
+      "role": "Precise counter timing window (RMB)"
+    },
+    "hudPanel": {
+      "hex": "#060B0E",
+      "ueLinear": [0.025, 0.045, 0.055, 0.94],
+      "strokeHex": "#1F3842",
+      "strokeLinear": [0.12, 0.22, 0.26, 1.0],
+      "role": "HUD dark slate card container"
+    }
+  },
+  "fonts": {
+    "latinAndDigits": {
+      "name": "Inter",
+      "license": "SIL Open Font License 1.1",
+      "fallback": "UE5 GEngine->GetMediumFont()"
+    },
+    "cjk": {
+      "name": "Noto Sans SC",
+      "license": "SIL Open Font License 1.1",
+      "fallback": "System PingFang SC / Microsoft YaHei"
+    }
+  }
+}

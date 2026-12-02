@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B141A"/>
+      <stop offset="55%" stop-color="#13212A"/>
+      <stop offset="100%" stop-color="#1A242B"/>
+    </linearGradient>
+    <style>
+      .hud-panel { fill: #060B0E; fill-opacity: 0.92; stroke: #1F3842; stroke-width: 1.5; }
+      .txt-w { font-family: 'Inter', 'Noto Sans SC', sans-serif; fill: #F0F7F5; }
+      .txt-m { font-family: 'Inter', 'Noto Sans SC', sans-serif; fill: #9EB5BD; }
+      .txt-c { font-family: 'Inter', 'Noto Sans SC', sans-serif; fill: #45CCFA; }
+      .txt-r { font-family: 'Inter', 'Noto Sans SC', sans-serif; fill: #FF7A57; }
+      .txt-g { font-family: 'Inter', 'Noto Sans SC', sans-serif; fill: #70FFB8; }
+      .txt-a { font-family: 'Inter', 'Noto Sans SC', sans-serif; fill: #FFC247; }
+      .call { font-family: 'Inter', 'Noto Sans SC', sans-serif; font-size: 15px; font-weight: 600; fill: #F0F7F5; }
+      .call-sub { font-family: 'Inter', 'Menlo', monospace; font-size: 12px; fill: #9EB5BD; }
+    </style>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+
+  <!-- Tower Architectural Silhouette (Low-contrast atmospheric depth) -->
+  <g opacity="0.22" fill="#2A404B">
+    <rect x="180" y="130" width="66" height="440"/>
+    <rect x="1674" y="130" width="66" height="440"/>
+    <polygon points="360,260 1560,260 1640,340 280,340"/>
+  </g>
+
+  <!-- Court Run-Off Floor -->
+  <polygon points="120,1040 440,320 1480,320 1800,1040" fill="#1A242B" stroke="#24333D" stroke-width="2"/>
+
+  <!-- Far Half Court (+X Opponent) -->
+  <polygon points="560,550 675,355 1245,355 1360,550" fill="#1F4D4A"/>
+  <!-- Near Half Court (-X Player) -->
+  <polygon points="320,970 560,550 1360,550 1600,970" fill="#144042"/>
+
+  <!-- Singles Court Lines (#DBE0C7) -->
+  <g stroke="#DBE0C7" stroke-width="3.5" fill="none">
+    <!-- Outer perimeter -->
+    <polygon points="320,970 675,355 1245,355 1600,970"/>
+    <!-- Far short service line (1.98m) -->
+    <line x1="600" y1="482" x2="1320" y2="482"/>
+    <!-- Near short service line (1.98m) -->
+    <line x1="480" y1="690" x2="1440" y2="690"/>
+    <!-- Center lines -->
+    <line x1="960" y1="355" x2="960" y2="482"/>
+    <line x1="960" y1="690" x2="960" y2="970"/>
+  </g>
+
+  <!-- Net Posts & Sloping Net (1.524m center, 1.55m posts) -->
+  <g>
+    <line x1="510" y1="550" x2="510" y2="412" stroke="#576369" stroke-width="8"/>
+    <line x1="1410" y1="550" x2="1410" y2="412" stroke="#576369" stroke-width="8"/>
+    <!-- Semi-transparent net mesh -->
+    <polygon points="510,414 960,420 1410,414 1410,485 960,490 510,485" fill="#576369" fill-opacity="0.34" stroke="#576369" stroke-width="1.5"/>
+    <!-- High-contrast top tape -->
+    <polyline points="510,414 960,420 1410,414" fill="none" stroke="#E3E3D4" stroke-width="6"/>
+  </g>
+
+  <!-- Opponent: Tower Keeper Phase II (Far Half, +X) -->
+  <g transform="translate(1045,365)">
+    <ellipse cx="0" cy="82" rx="34" ry="10" fill="#000" opacity="0.35"/>
+    <!-- Flared wing aura -->
+    <polygon points="0,-16 44,6 32,48 0,30 -32,48 -44,6" fill="#FFC247" opacity="0.28"/>
+    <polygon points="-24,14 24,14 16,66 12,82 -12,82 -16,66" fill="#FF3B30" stroke="#FFC247" stroke-width="2"/>
+    <circle cx="0" cy="-2" r="11" fill="#D8CBB8"/>
+    <polygon points="-10,-14 0,-26 10,-14" fill="#FFC247"/>
+  </g>
+
+  <!-- Aim Marker on Far Court (Cyan ◎) -->
+  <g transform="translate(765,422)">
+    <ellipse cx="0" cy="0" rx="22" ry="9" fill="none" stroke="#26B8F2" stroke-width="2.5"/>
+    <ellipse cx="0" cy="0" rx="6" ry="3" fill="#26B8F2"/>
+  </g>
+
+  <!-- Dual-Encoded Landing Markers on Near Court -->
+  <!-- Legal IN Landing (Amber ◉) -->
+  <g transform="translate(860,740)">
+    <ellipse cx="0" cy="0" rx="44" ry="18" fill="#FFC221" fill-opacity="0.18" stroke="#FFC221" stroke-width="3.5"/>
+    <ellipse cx="0" cy="0" rx="22" ry="9" fill="none" stroke="#FFC221" stroke-width="2.5"/>
+  </g>
+
+  <!-- Out-of-Bounds Example (Vermilion Dashed + ✕) -->
+  <g transform="translate(1525,745)">
+    <ellipse cx="0" cy="0" rx="42" ry="17" fill="#FC4730" fill-opacity="0.16" stroke="#FC4730" stroke-width="3" stroke-dasharray="10 7"/>
+    <line x1="-18" y1="-9" x2="18" y2="9" stroke="#FC4730" stroke-width="4" stroke-linecap="round"/>
+    <line x1="18" y1="-9" x2="-18" y2="9" stroke="#FC4730" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Incoming Shuttle Trajectory Arc + Counter Reticle -->
+  <path d="M 1030,360 Q 950,240 875,560" fill="none" stroke="#F7FAF8" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.65"/>
+  <g transform="translate(875,560)">
+    <circle cx="0" cy="0" r="8" fill="#F7FAF8"/>
+    <polygon points="0,-24 24,0 0,24 -24,0" fill="none" stroke="#70FFB8" stroke-width="3"/>
+  </g>
+
+  <!-- Player Fighter (Near Half, -X) -->
+  <g transform="translate(815,720)">
+    <ellipse cx="0" cy="145" rx="48" ry="14" fill="#000" opacity="0.4"/>
+    <polygon points="0,24 30,98 20,98 16,144 -16,144 -20,98 -30,98" fill="#4AC0E5"/>
+    <circle cx="0" cy="4" r="18" fill="#C9BFA8"/>
+    <!-- Racket in right hand -->
+    <line x1="28" y1="68" x2="62" y2="28" stroke="#142024" stroke-width="5"/>
+    <ellipse cx="74" cy="14" rx="14" ry="20" transform="rotate(32 74 14)" fill="none" stroke="#E3F7F2" stroke-width="3.5"/>
+    <!-- Upward chevron player indicator -->
+    <polygon points="0,-32 10,-18 -10,-18" fill="#4AC0E5"/>
+  </g>
+
+  <!-- HUD Safe Zone Preview (Non-occluding) -->
+  <!-- Top Center Scoreboard -->
+  <g transform="translate(755,22)">
+    <rect width="410" height="86" class="hud-panel"/>
+    <rect width="205" height="3" fill="#45CCFA"/>
+    <rect x="205" width="205" height="3" fill="#FF7A57"/>
+    <text x="96" y="28" text-anchor="middle" font-size="13" font-weight="700" class="txt-c">YOU</text>
+    <text x="314" y="28" text-anchor="middle" font-size="13" font-weight="700" class="txt-r">TOWER KEEPER</text>
+    <text x="96" y="70" text-anchor="middle" font-size="36" font-weight="800" class="txt-w">4</text>
+    <text x="314" y="70" text-anchor="middle" font-size="36" font-weight="800" class="txt-w">4</text>
+    <text x="205" y="58" text-anchor="middle" font-size="13" font-weight="700" class="txt-a">PHASE II</text>
+  </g>
+
+  <!-- Top Left Opponent Balance -->
+  <g transform="translate(26,26)">
+    <rect width="286" height="72" class="hud-panel"/>
+    <text x="16" y="24" font-size="12" class="txt-m">OPPONENT BALANCE</text>
+    <text x="270" y="24" text-anchor="end" font-size="12" class="txt-w">74</text>
+    <rect x="16" y="34" width="254" height="6" fill="#1F3842"/>
+    <rect x="16" y="34" width="188" height="6" fill="#FF7A57"/>
+    <text x="16" y="59" font-size="12" class="txt-r">ATTACKING</text>
+  </g>
+
+  <!-- Top Right Controls -->
+  <g transform="translate(1636,26)">
+    <rect width="258" height="72" class="hud-panel"/>
+    <text x="16" y="28" font-size="12" class="txt-w">K   DIFFICULTY    STANDARD</text>
+    <text x="16" y="54" font-size="12" class="txt-m">T   LANDING AID    ON</text>
+  </g>
+
+  <!-- Bottom Left Player Meters -->
+  <g transform="translate(26,888)">
+    <rect width="286" height="130" class="hud-panel"/>
+    <text x="16" y="24" font-size="12" class="txt-m">BALANCE</text>
+    <rect x="16" y="32" width="254" height="6" fill="#1F3842"/>
+    <rect x="16" y="32" width="218" height="6" fill="#45CCFA"/>
+    <text x="16" y="64" font-size="12" class="txt-m">STAMINA</text>
+    <rect x="16" y="72" width="254" height="6" fill="#1F3842"/>
+    <rect x="16" y="72" width="194" height="6" fill="#70FFB8"/>
+    <text x="16" y="104" font-size="12" class="txt-m">AP</text>
+    <rect x="16" y="112" width="254" height="6" fill="#1F3842"/>
+    <rect x="16" y="112" width="166" height="6" fill="#FFC247"/>
+  </g>
+
+  <!-- Bottom Center Counter Window Prompt -->
+  <g transform="translate(804,926)">
+    <rect width="312" height="46" class="hud-panel" stroke="#70FFB8"/>
+    <text x="156" y="29" text-anchor="middle" font-size="16" font-weight="700" class="txt-g">COUNTER NOW  [RMB]</text>
+  </g>
+
+  <!-- Bottom Right 5-Shot Bar -->
+  <g transform="translate(1480,916)">
+    <rect width="414" height="102" class="hud-panel"/>
+    <text x="16" y="24" font-size="13" font-weight="700" class="txt-a">Q  GALE BREAK READY</text>
+    <g transform="translate(14,38)">
+      <rect x="0" width="74" height="48" fill="#124759" stroke="#45CCFA"/>
+      <text x="37" y="20" text-anchor="middle" font-size="11" class="txt-c">1</text>
+      <text x="37" y="38" text-anchor="middle" font-size="11" class="txt-w">CLEAR</text>
+      <rect x="78" width="74" height="48" fill="#0B1318"/>
+      <text x="115" y="20" text-anchor="middle" font-size="11" class="txt-m">2</text>
+      <text x="115" y="38" text-anchor="middle" font-size="11" class="txt-w">SMASH</text>
+      <rect x="156" width="74" height="48" fill="#0B1318"/>
+      <text x="193" y="20" text-anchor="middle" font-size="11" class="txt-m">3</text>
+      <text x="193" y="38" text-anchor="middle" font-size="11" class="txt-w">DROP</text>
+      <rect x="234" width="74" height="48" fill="#0B1318"/>
+      <text x="271" y="20" text-anchor="middle" font-size="11" class="txt-m">4</text>
+      <text x="271" y="38" text-anchor="middle" font-size="11" class="txt-w">DRIVE</text>
+      <rect x="312" width="74" height="48" fill="#0B1318"/>
+      <text x="349" y="20" text-anchor="middle" font-size="11" class="txt-m">5</text>
+      <text x="349" y="38" text-anchor="middle" font-size="11" class="txt-w">NET</text>
+    </g>
+  </g>
+
+  <!-- Bottom Control Bar -->
+  <rect x="0" y="1042" width="1920" height="38" fill="#060A0D" fill-opacity="0.9"/>
+  <text x="960" y="1066" text-anchor="middle" font-size="14" class="txt-m">WASD Move      Mouse Aim      LMB Hit      RMB Counter      Space Dash      Q Gale Break      Esc Pause</text>
+
+  <!-- Engineering Callout Annotations -->
+  <g>
+    <!-- Boss Callout -->
+    <line x1="1085" y1="365" x2="1285" y2="270" stroke="#FFC247" stroke-width="1.5"/>
+    <text x="1295" y="266" class="call">塔守 Phase II（宽肩+金翼剪影）</text>
+    <text x="1295" y="284" class="call-sub">远端 +X，高对比度轮廓穿透球网清晰可读</text>
+
+    <!-- Net Tape Callout -->
+    <line x1="1410" y1="414" x2="1520" y2="392" stroke="#E3E3D4" stroke-width="1.5"/>
+    <text x="1530" y="388" class="call">网顶白带 (1.524–1.55 m)</text>
+    <text x="1530" y="406" class="call-sub">与深青地板形成 L* ≥ 55 反差</text>
+
+    <!-- Aim Marker Callout -->
+    <line x1="742" y1="422" x2="360" y2="380" stroke="#26B8F2" stroke-width="1.5"/>
+    <text x="80" y="376" class="call">瞄准点 Aim (◎ 晴空青)</text>
+    <text x="80" y="394" class="call-sub">实心点 + 单环，仅在对方半场显示</text>
+
+    <!-- Counter Reticle Callout -->
+    <line x1="850" y1="560" x2="360" y2="545" stroke="#70FFB8" stroke-width="1.5"/>
+    <text x="80" y="541" class="call">精准反击准星 (◇ 薄荷绿)</text>
+    <text x="80" y="559" class="call-sub">bCounterWindow=true 时展开菱框</text>
+
+    <!-- Legal Landing Callout -->
+    <line x1="815" y1="740" x2="360" y2="755" stroke="#FFC221" stroke-width="1.5"/>
+    <text x="80" y="751" class="call">合法落点 IN (◉ 琥珀双实环)</text>
+    <text x="80" y="769" class="call-sub">形状与颜色均区别于青色瞄准点</text>
+
+    <!-- Out of Bounds Callout -->
+    <line x1="1568" y1="745" x2="1630" y2="710" stroke="#FC4730" stroke-width="1.5"/>
+    <text x="1638" y="706" class="call">出界预报 OUT (✕ 虚线红叉)</text>
+    <text x="1638" y="724" class="call-sub">双重编码：色弱亦可瞬间判别</text>
+  </g>
+</svg>
