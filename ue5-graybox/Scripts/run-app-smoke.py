@@ -3,9 +3,11 @@
 
 import argparse
 import math
+import os
 from pathlib import Path
 import plistlib
 import re
+import signal
 import subprocess
 import sys
 from tempfile import mkdtemp
@@ -43,12 +45,22 @@ def main():
         engine_log = run_log / "engine.log"
         print(f"Application: {app}\nSmoke logs: {run_log}", flush=True)
         with (run_log / "stdout.log").open("wb") as output:
-            result = subprocess.run([
+            with subprocess.Popen([
                 str(executable), "-FeatherAuto", "-FeatherSeed=1", "-unattended", "-nullrhi",
                 "-nosound", "-nosplash", "-stdout", "-FullStdOutLogOutput", f"-abslog={engine_log}",
-            ], stdout=output, stderr=subprocess.STDOUT, timeout=args.timeout)
-        if result.returncode != 0:
-            print(f"Application exited with status {result.returncode}. Inspect {run_log}.", file=sys.stderr)
+            ], stdout=output, stderr=subprocess.STDOUT, start_new_session=True) as process:
+                try:
+                    exit_code = process.wait(timeout=args.timeout)
+                except BaseException:
+                    # A hung app can leave a helper in its process group.
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    process.wait()
+                    raise
+        if exit_code != 0:
+            print(f"Application exited with status {exit_code}. Inspect {run_log}.", file=sys.stderr)
             return 7
         if engine_log.is_file():
             for line in engine_log.read_text(encoding="utf-8", errors="replace").splitlines():

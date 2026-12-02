@@ -1,9 +1,12 @@
+import fcntl
 import os
 from pathlib import Path
 import plistlib
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 
@@ -56,8 +59,35 @@ class SmokeAppTests(unittest.TestCase):
         self.assertEqual(failed.returncode, 7, failed.stderr)
         self.assertIn("exited with status 1", failed.stderr)
 
-    def test_stops_a_hung_process(self):
-        hung = self.run_smoke("import time\ntime.sleep(20)\n", timeout="0.15")
+    def test_stops_a_hung_process_and_its_helper(self):
+        helper_lock = self.app.parent / "helper.lock"
+        helper = (
+            "import fcntl, os, time\n"
+            f"with open({str(helper_lock)!r}, 'w') as lock:\n"
+            "    fcntl.flock(lock, fcntl.LOCK_EX)\n"
+            "    lock.write(str(os.getpid()))\n"
+            "    lock.flush()\n"
+            "    time.sleep(20)\n"
+        )
+        hung = self.run_smoke(
+            "import subprocess, sys\n"
+            f"subprocess.Popen([sys.executable, '-c', {helper!r}]).wait()\n",
+            timeout="2",
+        )
+        self.assertTrue(helper_lock.is_file(), "test helper failed to start")
+        with helper_lock.open("r+") as lock:
+            helper_pid = int(lock.read())
+            deadline = time.monotonic() + 1
+            while time.monotonic() < deadline:
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    time.sleep(0.025)
+                else:
+                    break
+            else:
+                os.kill(helper_pid, signal.SIGKILL)
+                self.fail("app helper stayed alive after the smoke timeout")
         self.assertEqual(hung.returncode, 124, hung.stderr)
         self.assertIn("Smoke timed out", hung.stderr)
 

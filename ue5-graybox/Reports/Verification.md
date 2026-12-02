@@ -12,7 +12,7 @@
 | `FEATHER_SANITIZE=1 bash Scripts/test-core.sh` | AddressSanitizer 和 UndefinedBehaviorSanitizer 运行通过 |
 | C++20 `-fno-exceptions -fno-rtti -fsyntax-only` | 仿真翻译单元通过 |
 | 项目 JSON 与 shell 语法 | 通过 |
-| 打包应用的冒烟启动器 | Linux 夹具测试通过。运行结果使用独立日志，拒绝沿用旧的成功记录、异常退出和超时 |
+| 打包应用的冒烟启动器 | Linux 的三个替代应用用例通过。新用例先复现超时后辅助进程仍存活，修复后确认应用和辅助进程均终止并返回 124。独立日志和异常退出用例也通过 |
 | 跨平台原生检查 | Ubuntu 与 macOS 的 C++ 核心和冒烟夹具通过。[首轮 GitHub Actions](https://github.com/Rise4math/featherblade/actions/runs/46828156049) |
 | Gemini 素材源 | Chromium 成功渲染四张 SVG，五类 VFX 事件与 C++ 枚举一致。Linux 渲染的 19 个音效和 20 个配乐 WAV 均匹配交付 SHA-256。CI 用两种 Python 哈希种子重新渲染并逐文件比对，上传 `graybox-audio-wavs`。[音频产物和日志](https://github.com/Rise4math/featherblade/actions/runs/46973720424) |
 | UE 编辑器编译、资产保存、Mac 打包与图形客户端启动 | 环境阻塞，待执行 |
@@ -39,6 +39,7 @@
 | AP 奥义 | 同一回合用杀球与奥义对照，飞行时间从 0.360486 秒变为 0.251975 秒。相同防守输入下，得分方改变。AP 于命中时扣除，资源不足时拒绝 |
 | 祝福 | 同步输入对照验证风的移动加成、雷的重心压力和镜的精准 AP 增益 |
 | 远征结算 | 6 次 Boss 阶段切换，6 次远征胜利及 6 次失败。重开清除本轮进度和资源 |
+| 打包冒烟的对局条件 | 在原生仿真复跑 `-FeatherSeed=1` 对应的难度、AI 种子和雷祝福，60,071 步完成 Boss 两阶段，比分 7–0，最长一分 54 次触球 |
 
 网带回归用例在修复前因慢球穿网失败。修复后 GCC 常规运行和 ASan/UBSan 运行均通过，12 个固定种子对局的记录一致。
 
