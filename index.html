@@ -637,11 +637,15 @@
 
     function updateActionTimers(dtMs) {
       if (GameState.paused || !GameState.actionTimers.length) return;
-      for (let i = GameState.actionTimers.length - 1; i >= 0; i--) {
-        const timer = GameState.actionTimers[i];
+      // 得分等回调会取消其他计时器，也可能安排下一回合的计时器。
+      const frameTimers = GameState.actionTimers.slice();
+      for (let i = frameTimers.length - 1; i >= 0; i--) {
+        const timer = frameTimers[i];
         timer.remainingMs -= dtMs;
         if (timer.remainingMs <= 0) {
-          GameState.actionTimers.splice(i, 1);
+          const queuedIndex = GameState.actionTimers.indexOf(timer);
+          if (queuedIndex < 0) continue;
+          GameState.actionTimers.splice(queuedIndex, 1);
           try {
             timer.callback();
           } catch (err) {
