@@ -1,0 +1,13 @@
+c++ (Debian 14.2.0-19) 14.2.0
+shot 0: speed=21.2248 m/s apex=7.11822 m net=6.52424 m landing=5.64994 m time=2.26041 s
+shot 1: speed=39 m/s apex=2.7 m net=1.79442 m landing=3.49997 m time=0.247443 s
+shot 2: speed=6.34313 m/s apex=2.5413 m net=1.62522 m landing=1.10012 m time=0.953233 s
+shot 3: speed=12.762 m/s apex=2.32845 m net=2.31091 m landing=4.64992 m time=0.901675 s
+shot 4: speed=2.81437 m/s apex=1.72275 m net=1.62501 m landing=0.800003 m time=0.802185 s
+PASS flight, cadence, sweep, tape and court rulings
+PASS precise counter, early and late windows, pressure, dash reach, stamina and AP guard
+PASS wind movement, thunder pressure and mirror AP on matched inputs
+PASS AP skill changed the point winner at seed=1 flight=0.360486 -> 0.251975 s
+runs=12 points=129 longest_rally=60 boss_transitions=6 expedition_wins=6 losses=6 perfect=120 rescues=117 skills=7 misses=1 dashes=35 attacks=944 rallies=375
+AI stroke counts [clear smash drop drive net] 778 17 32 482 10
+PASS AI, physical movement, scoring, expedition and restart
