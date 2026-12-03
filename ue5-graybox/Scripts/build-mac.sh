@@ -93,10 +93,11 @@ case "$mode" in
       -build -cook -map=Graybox -stage -pak -package -archive "-archivedirectory=$package_dir" \
       -unattended -nop4 -utf8output 2>&1 | tee "$logs/package.log"
     app="$(/usr/bin/find "$package_dir" -type d -name FoldedFeather.app -print -quit)"
-    if [[ -z "$app" || ! -s "$app/Contents/Info.plist" ]]; then
+    if [[ -z "$app" ]]; then
       printf 'Packaging did not produce FoldedFeather.app in %s.\n' "$package_dir" >&2
       exit 6
     fi
+    python3 "$project_dir/Scripts/run-app-smoke.py" "$app" "$logs" --check-bundle
     pointer="$(mktemp "$logs/latest-package.XXXXXX")"
     printf '%s\n' "$app" > "$pointer"
     mv "$pointer" "$logs/latest-package.txt"

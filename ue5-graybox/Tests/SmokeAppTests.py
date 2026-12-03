@@ -41,6 +41,27 @@ class SmokeAppTests(unittest.TestCase):
             sys.executable, str(SCRIPT), os.fspath(self.app), os.fspath(self.logs), "--timeout", timeout,
         ], capture_output=True, text=True, timeout=10)
 
+    def test_bundle_check_rejects_missing_and_nonexecutable_payload(self):
+        def check():
+            return subprocess.run([
+                sys.executable, str(SCRIPT), os.fspath(self.app), os.fspath(self.logs), "--check-bundle",
+            ], capture_output=True, text=True, timeout=10)
+
+        missing = check()
+        self.assertEqual(missing.returncode, 6, missing.stderr)
+        self.assertIn("Invalid application bundle", missing.stderr)
+
+        self.executable.write_text("#!/bin/sh\nexit 78\n", encoding="utf-8")
+        self.executable.chmod(0o644)
+        nonexecutable = check()
+        self.assertEqual(nonexecutable.returncode, 6, nonexecutable.stderr)
+        self.assertIn("not executable", nonexecutable.stderr)
+
+        self.executable.chmod(0o755)
+        valid = check()
+        self.assertEqual(valid.returncode, 0, valid.stderr)
+        self.assertFalse(self.logs.exists(), "bundle check must not launch the app")
+
     def test_requires_a_fresh_engine_result(self):
         successful = self.run_smoke(WRITE_RESULT)
         self.assertEqual(successful.returncode, 0, successful.stderr)
