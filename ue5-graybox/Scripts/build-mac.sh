@@ -19,6 +19,12 @@ fi
 
 project_dir="$(cd "$(dirname "$0")/.." && pwd)"
 logs="$project_dir/Saved/FeatherBuild"
+smoke_script="$project_dir/Scripts/run-app-smoke.py"
+
+content_digest() {
+  python3 "$smoke_script" --fingerprint-content "$project_dir/Content"
+}
+
 if [[ "$mode" == smoke ]]; then
   app="${2:-}"
   if [[ -z "$app" && -s "$logs/latest-package.txt" ]]; then
@@ -29,8 +35,9 @@ if [[ "$mode" == smoke ]]; then
     exit 6
   fi
   source="$(git -C "$project_dir" rev-parse --verify HEAD)"
-  exec python3 "$project_dir/Scripts/run-app-smoke.py" "$app" "$logs" \
-    --expect-source "$source" --timeout "${FEATHER_SMOKE_TIMEOUT:-120}"
+  content="$(content_digest)"
+  exec python3 "$smoke_script" "$app" "$logs" \
+    --expect-source "$source" --content-sha256 "$content" --timeout "${FEATHER_SMOKE_TIMEOUT:-120}"
 fi
 
 project="$project_dir/FoldedFeather.uproject"
@@ -51,8 +58,8 @@ if [[ ! -x "$editor" || ! -f "$build" || ! -f "$uat" || ! -f "$version" ]]; then
   exit 4
 fi
 cat "$version"
-major="$(/usr/bin/plutil -extract MajorVersion raw -o - "$version")"
-minor="$(/usr/bin/plutil -extract MinorVersion raw -o - "$version")"
+major="$(plutil -extract MajorVersion raw -o - "$version")"
+minor="$(plutil -extract MinorVersion raw -o - "$version")"
 if [[ "$major" != 5 || "$minor" -lt 6 ]]; then
   printf 'This source targets UE 5.6 or later within UE5. Found %s.%s.\n' "$major" "$minor" >&2
   exit 4
@@ -100,6 +107,7 @@ case "$mode" in
   package)
     source="$(package_source)"
     prepare
+    content="$(content_digest)"
     mkdir -p "$archive"
     package_dir="$(mktemp -d "$archive/build.XXXXXX")"
     /bin/bash "$uat" BuildCookRun "-project=$project" -platform=Mac -clientconfig=Development \
@@ -115,7 +123,12 @@ case "$mode" in
       printf 'Source revision changed during packaging.\n' >&2
       exit 8
     fi
-    python3 "$project_dir/Scripts/run-app-smoke.py" "$app" "$logs" --record-build "$source"
+    current_content="$(content_digest)"
+    if [[ "$current_content" != "$content" ]]; then
+      printf 'Project Content changed during packaging.\n' >&2
+      exit 8
+    fi
+    python3 "$smoke_script" "$app" "$logs" --record-build "$source" --content-sha256 "$content"
     pointer="$(mktemp "$logs/latest-package.XXXXXX")"
     printf '%s\n' "$app" > "$pointer"
     mv "$pointer" "$logs/latest-package.txt"
