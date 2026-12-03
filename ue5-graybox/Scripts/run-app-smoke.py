@@ -2,6 +2,8 @@
 """Run an archived FoldedFeather.app with a fresh log and a startup deadline."""
 
 import argparse
+import hashlib
+import json
 import math
 import os
 from pathlib import Path
@@ -16,11 +18,32 @@ from tempfile import mkdtemp
 PASS = re.compile(r"\[FeatherSmoke\] PASS score=\d+-\d+ longest=\d+ ticks=\d+")
 
 
+def bundle_digest(app):
+    digest = hashlib.sha256()
+    for path in sorted(app.rglob("*")):
+        if path.is_symlink():
+            path.resolve(strict=True).relative_to(app)
+            value = b"L" + os.fsencode(os.readlink(path)) + b"\0"
+        elif path.is_file():
+            file_digest = hashlib.sha256()
+            with path.open("rb") as stream:
+                for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                    file_digest.update(chunk)
+            value = b"F" + file_digest.digest()
+        else:
+            continue
+        digest.update(os.fsencode(path.relative_to(app).as_posix()) + b"\0" + value)
+    return digest.hexdigest()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("app", type=Path)
     parser.add_argument("logs", type=Path)
-    parser.add_argument("--check-bundle", action="store_true", help="Validate the bundle without launching it")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check-bundle", action="store_true", help="Validate the bundle without launching it")
+    mode.add_argument("--record-build", metavar="COMMIT", help="Save the build revision and bundle fingerprint")
+    mode.add_argument("--expect-source", metavar="COMMIT", help="Verify archived build evidence before launch")
     parser.add_argument("--timeout", type=float, default=120)
     args = parser.parse_args()
     if not math.isfinite(args.timeout) or args.timeout <= 0:
@@ -43,11 +66,35 @@ def main():
     if args.check_bundle:
         return 0
 
+    evidence = None
+    source = args.record_build if args.record_build is not None else args.expect_source
+    if source is not None:
+        try:
+            if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", source):
+                raise ValueError("Expected a full Git commit ID")
+            sidecar = app.with_name(app.name + ".build.json")
+            if args.expect_source:
+                recorded = json.loads(sidecar.read_text(encoding="utf-8"))
+                if not isinstance(recorded, dict) or recorded.get("source_commit") != source:
+                    raise ValueError(f"Archived app was not built from expected commit {source}")
+            evidence = {"source_commit": source, "bundle_sha256": bundle_digest(app)}
+            if args.record_build:
+                sidecar.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+                print(f"Build evidence: {sidecar}")
+                return 0
+            if recorded.get("bundle_sha256") != evidence["bundle_sha256"]:
+                raise ValueError("Archived app contents differ from the recorded bundle")
+        except (OSError, RuntimeError, ValueError) as error:
+            print(f"Invalid build evidence: {error}", file=sys.stderr)
+            return 6
+
     try:
         log_root = args.logs.resolve()
         log_root.mkdir(parents=True, exist_ok=True)
         run_log = Path(mkdtemp(prefix="smoke-", dir=log_root))
         engine_log = run_log / "engine.log"
+        if evidence:
+            (run_log / "build.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
         print(f"Application: {app}\nSmoke logs: {run_log}", flush=True)
         with (run_log / "stdout.log").open("wb") as output:
             with subprocess.Popen([

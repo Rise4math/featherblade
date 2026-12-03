@@ -21,7 +21,11 @@ bash Scripts/build-mac.sh package
 bash Scripts/build-mac.sh smoke
 ```
 
-`package` 将 `FoldedFeather.app` 输出到 `BuildOutput/Mac` 下的本轮目录。打包成功后在 Finder 中双击该应用。安装 Python 3.8 或更新版本的 Mac 可以用 `smoke` 无渲染运行最近一次成功打包的应用。也可传入 `bash Scripts/build-mac.sh smoke /path/to/FoldedFeather.app` 检验指定应用。每次运行记录独立日志，默认 120 秒超时，可通过 `FEATHER_SMOKE_TIMEOUT` 调整。日志位于 `Saved/FeatherBuild`。
+`package` 使用已提交的灰盒源码，将 `FoldedFeather.app` 和旁置的 `FoldedFeather.app.build.json` 输出到 `BuildOutput/Mac` 下的本轮目录。JSON 记录 Git 提交和应用包内容的 SHA-256。打包成功后可在 Finder 中双击该应用。
+
+安装 Python 3.8 或更新版本的 Mac 可以用 `smoke` 无渲染运行最近一次成功打包的应用，也可传入 `bash Scripts/build-mac.sh smoke /path/to/FoldedFeather.app`。保留归档应用旁边的 JSON，并从记录的 Git 提交运行冒烟。脚本核对当前提交和包指纹后启动，将核对结果写入该次日志目录的 `build.json`。日志位于 `Saved/FeatherBuild`，超时默认 120 秒，可用 `FEATHER_SMOKE_TIMEOUT` 调整。
+
+完整素材验收在同一 Git 提交对应的 UE 编辑器中执行。保存全量导入日志，按接入表确认角色、动作、球场和音频的绑定，然后打包。归档应用、构建 JSON、编辑器导入与打包日志、冒烟日志和实机对战记录一起保留。[美术接入表](Docs/ArtIntegration.md)
 
 ## 操作
 
