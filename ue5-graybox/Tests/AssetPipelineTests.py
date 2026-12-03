@@ -1,5 +1,6 @@
 from contextlib import redirect_stderr, redirect_stdout
 import io
+import json
 import py_compile
 import runpy
 import shutil
@@ -84,6 +85,43 @@ class AssetPipelineTests(unittest.TestCase):
                     self.assertNotEqual(result.returncode, 0, result.stdout)
                     self.assertNotIn("PASS build-assets", result.stdout)
                     self.assertIn("Art/Characters/build_characters.py", result.stderr)
+
+    def test_audio_dry_run_requires_complete_manifests(self):
+        cases = (
+            (None, None, "sfx_project.json"),
+            (None, 1, "sfx_project.json"),
+            (1, None, "bgm_project.json"),
+            (0, 1, "non-empty cues"),
+            (1, 0, "non-empty tracks"),
+            (1, 1, None),
+        )
+        for sfx_count, bgm_count, error in cases:
+            with self.subTest(sfx=sfx_count, bgm=bgm_count), tempfile.TemporaryDirectory() as directory:
+                project = Path(directory)
+                importer = project / "Scripts" / IMPORT_ASSETS.name
+                importer.parent.mkdir()
+                shutil.copyfile(IMPORT_ASSETS, importer)
+                for folder, field, count in (("SFX", "cues", sfx_count), ("BGM", "tracks", bgm_count)):
+                    if count is None:
+                        continue
+                    audio = project / "Audio" / folder
+                    exports = audio / "Exports"
+                    exports.mkdir(parents=True)
+                    (exports / "Test.wav").touch()
+                    spec = audio / f"{folder.lower()}_project.json"
+                    spec.write_text(json.dumps({field: [{"file": "Test.wav"}] * count}), encoding="utf-8")
+
+                result = subprocess.run(
+                    [sys.executable, str(importer), "--dry-run", "--only", "audio"],
+                    capture_output=True, text=True, timeout=30,
+                )
+                if error is None:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn("2 UE5 assets", result.stdout)
+                else:
+                    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                    self.assertNotIn("PASS", result.stdout)
+                    self.assertIn(error, result.stderr)
 
     def test_art_render_verify_and_dry_run_manifest(self):
         render = subprocess.run(
