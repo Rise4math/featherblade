@@ -1,0 +1,73 @@
+{
+  "project": "Folded Feather: Tower of the Lost Wind - Shared-Skeleton Combat Animations",
+  "issue": 6,
+  "fps": 30,
+  "rootMotionPolicy": "In-Place (root translation fixed at [0,0,0]; C++ Match::move owns world displacement)",
+  "skeletonRef": "../Characters/character_rig_spec.json",
+  "clips": [
+    {
+      "name": "Anim_Idle",
+      "loop": true,
+      "frames": 36,
+      "contactFrame": null,
+      "trigger": "OnAthleteFrame(Velocity, Balance): |Velocity| < 30 cm/s && Balance >= 35",
+      "style": "idle"
+    },
+    {
+      "name": "Anim_Run",
+      "loop": true,
+      "frames": 18,
+      "contactFrame": null,
+      "trigger": "OnAthleteFrame(Velocity, Balance): |Velocity| >= 30 cm/s (playrate scaled by speed / 460 cm/s)",
+      "style": "run"
+    },
+    {
+      "name": "Anim_Swing",
+      "loop": false,
+      "frames": 11,
+      "contactFrame": 5,
+      "trigger": "OnFeatherCue(Windup -> Hit / Serve)",
+      "style": "swing"
+    },
+    {
+      "name": "Anim_PerfectCounter",
+      "loop": false,
+      "frames": 10,
+      "contactFrame": 4,
+      "trigger": "OnFeatherCue(Perfect)",
+      "style": "perfect"
+    },
+    {
+      "name": "Anim_RescueLift",
+      "loop": false,
+      "frames": 12,
+      "contactFrame": 6,
+      "trigger": "OnFeatherCue(Rescue)",
+      "style": "rescue"
+    },
+    {
+      "name": "Anim_DashRescue",
+      "loop": false,
+      "frames": 11,
+      "contactFrame": 5,
+      "trigger": "OnFeatherCue(Dash / DashRescue)",
+      "style": "dash_rescue"
+    },
+    {
+      "name": "Anim_SkillGaleBreak",
+      "loop": false,
+      "frames": 13,
+      "contactFrame": 6,
+      "trigger": "OnFeatherCue(Skill)",
+      "style": "skill"
+    },
+    {
+      "name": "Anim_Stagger",
+      "loop": false,
+      "frames": 13,
+      "contactFrame": null,
+      "trigger": "OnAthleteFrame(Velocity, Balance): Balance < 35",
+      "style": "stagger"
+    }
+  ]
+}
