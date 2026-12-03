@@ -28,8 +28,9 @@ if [[ "$mode" == smoke ]]; then
     printf 'Run package first or give smoke the archived .app path.\n' >&2
     exit 6
   fi
+  source="$(git -C "$project_dir" rev-parse --verify HEAD)"
   exec python3 "$project_dir/Scripts/run-app-smoke.py" "$app" "$logs" \
-    --timeout "${FEATHER_SMOKE_TIMEOUT:-120}"
+    --expect-source "$source" --timeout "${FEATHER_SMOKE_TIMEOUT:-120}"
 fi
 
 project="$project_dir/FoldedFeather.uproject"
@@ -65,6 +66,17 @@ if [[ "$mode" == doctor ]]; then exit 0; fi
 
 mkdir -p "$logs"
 
+package_source() {
+  local revision changes
+  revision="$(git -C "$project_dir" rev-parse --verify HEAD)" || return
+  changes="$(git -C "$project_dir" status --porcelain --untracked-files=all -- Source Config Plugins Content/Rules FoldedFeather.uproject)" || return
+  if [[ -n "$changes" ]] || ! git -C "$project_dir" diff --quiet HEAD -- .; then
+    printf 'Commit graybox source changes before recording a package build.\n' >&2
+    return 8
+  fi
+  printf '%s\n' "$revision"
+}
+
 prepare() {
   /bin/bash "$build" FoldedFeatherEditor Mac Development "-Project=$project" -WaitMutex 2>&1 | tee "$logs/ubt-editor.log"
   "$editor" "$project" -run=FeatherBuildContent -unattended -nop4 -nosplash -nullrhi \
@@ -86,6 +98,7 @@ case "$mode" in
     "$editor" "$project" /Game/Maps/Graybox -game -windowed -ResX=1440 -ResY=900 -log
     ;;
   package)
+    source="$(package_source)"
     prepare
     mkdir -p "$archive"
     package_dir="$(mktemp -d "$archive/build.XXXXXX")"
@@ -97,7 +110,12 @@ case "$mode" in
       printf 'Packaging did not produce FoldedFeather.app in %s.\n' "$package_dir" >&2
       exit 6
     fi
-    python3 "$project_dir/Scripts/run-app-smoke.py" "$app" "$logs" --check-bundle
+    current_source="$(package_source)"
+    if [[ "$current_source" != "$source" ]]; then
+      printf 'Source revision changed during packaging.\n' >&2
+      exit 8
+    fi
+    python3 "$project_dir/Scripts/run-app-smoke.py" "$app" "$logs" --record-build "$source"
     pointer="$(mktemp "$logs/latest-package.XXXXXX")"
     printf '%s\n' "$app" > "$pointer"
     mv "$pointer" "$logs/latest-package.txt"

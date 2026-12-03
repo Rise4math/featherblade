@@ -1,7 +1,9 @@
 import fcntl
+import json
 import os
 from pathlib import Path
 import plistlib
+import shutil
 import signal
 import subprocess
 import sys
@@ -34,9 +36,12 @@ class SmokeAppTests(unittest.TestCase):
         with (self.contents / "Info.plist").open("wb") as plist:
             plistlib.dump({"CFBundleExecutable": self.executable.name}, plist)
 
-    def run_smoke(self, code, timeout="5"):
+    def write_app(self, code):
         self.executable.write_text(f"#!/usr/bin/env python3\n{code}", encoding="utf-8")
         self.executable.chmod(0o755)
+
+    def run_smoke(self, code, timeout="5"):
+        self.write_app(code)
         return subprocess.run([
             sys.executable, str(SCRIPT), os.fspath(self.app), os.fspath(self.logs), "--timeout", timeout,
         ], capture_output=True, text=True, timeout=10)
@@ -61,6 +66,70 @@ class SmokeAppTests(unittest.TestCase):
         valid = check()
         self.assertEqual(valid.returncode, 0, valid.stderr)
         self.assertFalse(self.logs.exists(), "bundle check must not launch the app")
+
+    def test_mac_smoke_requires_matching_build_evidence(self):
+        self.write_app(WRITE_RESULT)
+        payload = self.contents / "Game.pak"
+        payload.write_bytes(b"first cooked map")
+        project = self.app.parent / "checkout"
+        scripts = project / "Scripts"
+        scripts.mkdir(parents=True)
+        wrapper = scripts / "build-mac.sh"
+        shutil.copyfile(SCRIPT.with_name(wrapper.name), wrapper)
+        shutil.copyfile(SCRIPT, scripts / SCRIPT.name)
+
+        def git(*args):
+            return subprocess.check_output(
+                ["git", "-C", str(project), "-c", "user.name=Fixture", "-c", "user.email=fixture@example.com", *args],
+                text=True,
+            ).strip()
+
+        git("init", "-q")
+        git("commit", "-qm", "Built version", "--allow-empty", "--no-gpg-sign")
+        source = git("rev-parse", "HEAD")
+        logs = project / "Saved" / "FeatherBuild"
+        logs.mkdir(parents=True)
+        (logs / "latest-package.txt").write_text(f"{self.app}\n", encoding="utf-8")
+        fake_bin = project / "fixture-bin"
+        fake_bin.mkdir()
+        uname = fake_bin / "uname"
+        uname.write_text("#!/bin/sh\nprintf 'Darwin\\n'\n", encoding="utf-8")
+        uname.chmod(0o755)
+
+        def smoke():
+            return subprocess.run(
+                ["bash", str(wrapper), "smoke"], env=dict(os.environ, PATH=f"{fake_bin}:{os.environ['PATH']}"),
+                capture_output=True, text=True, timeout=10,
+            )
+
+        missing = smoke()
+        self.assertEqual(missing.returncode, 6, missing.stdout + missing.stderr)
+        self.assertIn("Invalid build evidence", missing.stderr)
+        recorded = subprocess.run(
+            [sys.executable, str(SCRIPT), str(self.app), str(logs), "--record-build", source],
+            capture_output=True, text=True, timeout=10,
+        )
+        self.assertEqual(recorded.returncode, 0, recorded.stderr)
+        proof = json.loads(self.app.with_name(self.app.name + ".build.json").read_text(encoding="utf-8"))
+
+        matching = smoke()
+        self.assertEqual(matching.returncode, 0, matching.stderr)
+        self.assertIn("[FeatherSmoke] PASS", matching.stdout)
+        saved, = logs.glob("smoke-*/build.json")
+        self.assertEqual(json.loads(saved.read_text(encoding="utf-8")), proof)
+        self.assertEqual(proof["source_commit"], source)
+
+        payload.write_bytes(b"changed cooked map")
+        changed = smoke()
+        self.assertEqual(changed.returncode, 6, changed.stdout + changed.stderr)
+        self.assertIn("contents differ", changed.stderr)
+
+        payload.write_bytes(b"first cooked map")
+        git("commit", "-qm", "Different checked-out version", "--allow-empty", "--no-gpg-sign")
+        stale = smoke()
+        self.assertEqual(stale.returncode, 6, stale.stdout + stale.stderr)
+        self.assertIn(git("rev-parse", "HEAD"), stale.stderr)
+        self.assertEqual(list(logs.glob("smoke-*/build.json")), [saved])
 
     def test_requires_a_fresh_engine_result(self):
         successful = self.run_smoke(WRITE_RESULT)
