@@ -7409,6 +7409,9 @@
       window.addEventListener('keyup', (e) => {
         GameState.keysDown[e.code] = false;
       });
+      window.addEventListener('blur', () => {
+        GameState.keysDown = {};
+      });
 
       // 手动画质切换按钮（高画质 / 流畅模式）
       const btnQuality = document.getElementById('btnToggleQuality');
