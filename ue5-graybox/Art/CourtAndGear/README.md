@@ -21,11 +21,11 @@
 # 1. 仅生成 6 个 OBJ 网格与 CourtAndGear.mtl（不修改校验基准）
 python3 ue5-graybox/Art/CourtAndGear/build_court_gear.py --render
 
-# 2. 首次生成或在修改参数后写入校验基准
-python3 ue5-graybox/Art/CourtAndGear/build_court_gear.py --write-baseline
-
-# 3. 独立校验 Exports/ 几何、包围盒、朝向与 SHA-256
+# 2. 独立校验 Exports/ 几何、包围盒、朝向与 SHA-256
 python3 ue5-graybox/Art/CourtAndGear/build_court_gear.py --verify --strict-sha
+
+# 3. 仅在有意修改几何参数后更新校验基准
+python3 ue5-graybox/Art/CourtAndGear/build_court_gear.py --write-baseline
 ```
 
 ## UE5 导入设置
@@ -40,6 +40,5 @@ python3 ue5-graybox/Art/CourtAndGear/build_court_gear.py --verify --strict-sha
 ## 素材来源与验收状态（如实记录）
 
 - **素材来源**：100% 原创程序化几何生成，无第三方版权模型或贴图。
-- [x] 已完成可编辑参数工程（`court_gear_spec.json`）、共享材质库（`CourtAndGear.mtl`）与零依赖 OBJ 生成/校验脚本（`build_court_gear.py`）。
-- [ ] **本机/CI 渲染与基准校验**：提交本 PR 时本机 Mac 离线，尚未执行 `--write-baseline` 与 `--verify` 实跑，待联网或 CI 执行后补充 `court_gear_verification.json`。
+- [x] 已在 Linux 沙盒通过三个独立进程（`PYTHONHASHSEED=11 / 999 / 777`）实跑生成全部 6 个 `.obj` 网格与 `CourtAndGear.mtl`，完成包围盒、朝向（羽球 `+Z` 飞行方向）与严格 SHA-256 交叉校验（详见 `court_gear_verification.json`）。
 - [ ] **UE5 实机导入与第三人称视口验收**：待 Mac UE5 环境导入网格、绑定 `BP_Court`/`BP_ShuttleView`/`RacketAnchor` 并复测。
