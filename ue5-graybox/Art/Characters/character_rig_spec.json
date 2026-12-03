@@ -1,0 +1,62 @@
+{
+  "project": "Folded Feather: Tower of the Lost Wind - Shared-Skeleton Character Rigs",
+  "issue": 4,
+  "format": "glTF 2.0 (.gltf embedded buffer, UE 5.6 Interchange native SkeletalMesh import)",
+  "units": "glTF meters (UE 5.6 Interchange auto-scales 1 m -> 100 cm; feet at origin 0,0,0)",
+  "racketSocket": "hand_r_socket",
+  "skeleton": [
+    { "name": "root",          "parent": -1, "pos": [0.00, 0.00, 0.00] },
+    { "name": "pelvis",        "parent": 0,  "pos": [0.00, 0.92, 0.00] },
+    { "name": "spine",         "parent": 1,  "pos": [0.00, 1.12, 0.00] },
+    { "name": "chest",         "parent": 2,  "pos": [0.00, 1.38, 0.00] },
+    { "name": "neck",          "parent": 3,  "pos": [0.00, 1.50, 0.00] },
+    { "name": "head",          "parent": 4,  "pos": [0.00, 1.62, 0.00] },
+    { "name": "upperarm_l",    "parent": 3,  "pos": [0.22, 1.42, 0.00] },
+    { "name": "forearm_l",     "parent": 6,  "pos": [0.34, 1.18, 0.04] },
+    { "name": "hand_l",        "parent": 7,  "pos": [0.36, 0.96, 0.12] },
+    { "name": "upperarm_r",    "parent": 3,  "pos": [-0.22, 1.42, 0.00] },
+    { "name": "forearm_r",     "parent": 9,  "pos": [-0.34, 1.18, 0.12] },
+    { "name": "hand_r",        "parent": 10, "pos": [-0.39, 1.08, 0.34] },
+    { "name": "hand_r_socket", "parent": 11, "pos": [-0.39, 1.08, 0.34] },
+    { "name": "thigh_l",       "parent": 1,  "pos": [0.11, 0.88, 0.00] },
+    { "name": "shin_l",        "parent": 13, "pos": [0.12, 0.46, 0.00] },
+    { "name": "thigh_r",       "parent": 1,  "pos": [-0.11, 0.88, 0.00] },
+    { "name": "shin_r",        "parent": 15, "pos": [-0.12, 0.46, 0.00] }
+  ],
+  "characters": [
+    {
+      "id": "SK_Player",
+      "heightScale": 1.00,
+      "shoulderScale": 0.96,
+      "primaryColor": [0.068, 0.527, 0.784, 1.0],
+      "accentColor": [0.89, 0.97, 0.95, 1.0],
+      "skinColor": [0.79, 0.75, 0.66, 1.0],
+      "roughness": 0.52,
+      "metallic": 0.08,
+      "silhouetteStyle": "slim_windblade"
+    },
+    {
+      "id": "SK_Challenger",
+      "heightScale": 1.02,
+      "shoulderScale": 1.08,
+      "primaryColor": [0.863, 0.195, 0.099, 1.0],
+      "accentColor": [0.22, 0.28, 0.32, 1.0],
+      "skinColor": [0.79, 0.75, 0.66, 1.0],
+      "roughness": 0.54,
+      "metallic": 0.10,
+      "silhouetteStyle": "angular_guard"
+    },
+    {
+      "id": "SK_TowerKeeper",
+      "heightScale": 1.15,
+      "shoulderScale": 1.28,
+      "primaryColor": [0.807, 0.093, 0.050, 1.0],
+      "accentColor": [0.831, 0.635, 0.298, 1.0],
+      "phase2Emissive": [1.0, 0.76, 0.28],
+      "skinColor": [0.84, 0.79, 0.72, 1.0],
+      "roughness": 0.45,
+      "metallic": 0.25,
+      "silhouetteStyle": "winged_crown_boss"
+    }
+  ]
+}
