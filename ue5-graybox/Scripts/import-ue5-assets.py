@@ -29,19 +29,20 @@ def build_manifest(project_dir: Path, scope: str):
             entries.append({"group": "art", "kind": "animation", "source": anim_dir / name, "dest": "/Game/Art/Animations"})
 
     if scope in ("all", "audio"):
-        sfx_spec = project_dir / "Audio/SFX/sfx_project.json"
-        if sfx_spec.is_file():
-            sfx_cfg = json.loads(sfx_spec.read_text(encoding="utf-8"))
-            sfx_dir = project_dir / "Audio/SFX/Exports"
-            for cue in sfx_cfg["cues"]:
-                entries.append({"group": "audio", "kind": "sound_wave", "source": sfx_dir / cue["file"], "dest": "/Game/Audio/SFX"})
-
-        bgm_spec = project_dir / "Audio/BGM/bgm_project.json"
-        if bgm_spec.is_file():
-            bgm_cfg = json.loads(bgm_spec.read_text(encoding="utf-8"))
-            bgm_dir = project_dir / "Audio/BGM/Exports"
-            for track in bgm_cfg["tracks"]:
-                entries.append({"group": "audio", "kind": "sound_wave", "source": bgm_dir / track["file"], "dest": "/Game/Audio/BGM"})
+        for folder, field in (("SFX", "cues"), ("BGM", "tracks")):
+            audio_dir = project_dir / "Audio" / folder
+            spec = audio_dir / f"{folder.lower()}_project.json"
+            config = json.loads(spec.read_text(encoding="utf-8"))
+            items = config.get(field) if isinstance(config, dict) else None
+            if not isinstance(items, list) or not items:
+                raise ValueError(f"{spec} must define a non-empty {field} list")
+            for item in items:
+                entries.append({
+                    "group": "audio",
+                    "kind": "sound_wave",
+                    "source": audio_dir / "Exports" / item["file"],
+                    "dest": f"/Game/Audio/{folder}",
+                })
     return entries
 
 
@@ -102,7 +103,11 @@ def main():
     args = parser.parse_args()
 
     project_dir = Path(__file__).resolve().parents[1]
-    entries = build_manifest(project_dir, args.only)
+    try:
+        entries = build_manifest(project_dir, args.only)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(f"FAIL could not build UE5 asset manifest: {error}", file=sys.stderr)
+        return 1
     if args.dry_run:
         return run_dry_run(entries)
     return run_ue5_import(entries)
