@@ -42,3 +42,5 @@ jobs:
         run: bash Scripts/test-core.sh
       - name: Check smoke launcher with test bundles
         run: python3 -B Tests/SmokeAppTests.py -v
+      - name: Run offline asset pipeline regression tests
+        run: python3 -B Tests/AssetPipelineTests.py -v
