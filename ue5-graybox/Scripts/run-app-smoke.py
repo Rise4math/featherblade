@@ -20,6 +20,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("app", type=Path)
     parser.add_argument("logs", type=Path)
+    parser.add_argument("--check-bundle", action="store_true", help="Validate the bundle without launching it")
     parser.add_argument("--timeout", type=float, default=120)
     args = parser.parse_args()
     if not math.isfinite(args.timeout) or args.timeout <= 0:
@@ -34,9 +35,13 @@ def main():
         executable = app / "Contents" / "MacOS" / name
         if not executable.is_file():
             raise FileNotFoundError(executable)
+        if not os.access(executable, os.X_OK):
+            raise PermissionError(f"Bundle executable is not executable: {executable}")
     except (OSError, ValueError, KeyError, TypeError, plistlib.InvalidFileException) as error:
         print(f"Invalid application bundle: {error}", file=sys.stderr)
         return 6
+    if args.check_bundle:
+        return 0
 
     try:
         log_root = args.logs.resolve()
