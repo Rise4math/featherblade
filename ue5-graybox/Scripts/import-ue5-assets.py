@@ -80,7 +80,18 @@ def run_ue5_import(entries):
         tasks.append(task)
 
     unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks(tasks)
-    print(f"PASS imported {len(tasks)} assets into UE5 Content")
+    missing = [
+        (item["source"], item["dest"])
+        for item, task in zip(entries, tasks)
+        if not task.get_objects()
+    ]
+    if missing:
+        print("FAIL UE5 import produced no objects for:", file=sys.stderr)
+        for source, destination in missing:
+            print(f"  - {source} -> {destination}", file=sys.stderr)
+        return 1
+
+    print(f"PASS all {len(tasks)} UE5 import tasks produced objects")
     return 0
 
 

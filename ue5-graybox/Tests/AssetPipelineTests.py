@@ -1,8 +1,14 @@
+from contextlib import redirect_stderr, redirect_stdout
+import io
 import py_compile
+import runpy
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
+import types
 import unittest
+from unittest.mock import patch
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 BUILD_ASSETS = PROJECT_DIR / "Scripts" / "build-assets.py"
@@ -12,6 +18,50 @@ IMPORT_ASSETS = PROJECT_DIR / "Scripts" / "import-ue5-assets.py"
 class AssetPipelineTests(unittest.TestCase):
     def test_import_script_compiles_cleanly(self):
         py_compile.compile(str(IMPORT_ASSETS), doraise=True)
+
+    def run_mock_import(self, imported_objects):
+        class ImportTask:
+            def get_objects(self):
+                return self.objects
+
+        def import_asset_tasks(tasks):
+            for task, objects in zip(tasks, imported_objects, strict=True):
+                task.objects = objects
+
+        unreal = types.SimpleNamespace(
+            AssetImportTask=ImportTask,
+            AssetToolsHelpers=types.SimpleNamespace(
+                get_asset_tools=lambda: types.SimpleNamespace(
+                    import_asset_tasks=import_asset_tasks,
+                ),
+            ),
+        )
+        run_import = runpy.run_path(str(IMPORT_ASSETS))["run_ue5_import"]
+        with tempfile.TemporaryDirectory() as directory:
+            entries = []
+            for filename in ("good.obj", "other.obj"):
+                source = Path(directory) / filename
+                source.touch()
+                entries.append({"source": source, "dest": "/Game/Art/Test"})
+
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with patch.dict(sys.modules, {"unreal": unreal}):
+                with redirect_stdout(stdout), redirect_stderr(stderr):
+                    status = run_import(entries)
+        return status, stdout.getvalue(), stderr.getvalue()
+
+    def test_import_rejects_a_partial_batch_without_objects(self):
+        status, stdout, stderr = self.run_mock_import([[object()], []])
+        self.assertEqual(status, 1)
+        self.assertNotIn("PASS", stdout)
+        self.assertIn("other.obj", stderr)
+        self.assertNotIn("good.obj", stderr)
+
+    def test_import_accepts_a_batch_when_each_task_produces_objects(self):
+        status, stdout, stderr = self.run_mock_import([[object()], [object()]])
+        self.assertEqual(status, 0)
+        self.assertIn("PASS all 2 UE5 import tasks produced objects", stdout)
+        self.assertEqual(stderr, "")
 
     def test_art_render_verify_and_dry_run_manifest(self):
         render = subprocess.run(
