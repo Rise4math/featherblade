@@ -40,7 +40,8 @@ double groundFraction(const Rules& r,Vec a,Vec b) {
 double unimpededRange(const Rules& r,double height,double speed,double angle) {
     Ball b{{0,0,height},{speed*std::cos(angle),0,speed*std::sin(angle)}};
     double dt=1/r.hz;
-    for (int i=0;i<static_cast<int>(std::ceil(r.maxFlight*r.hz));++i) {
+    const int limit=flightStepLimit(r);
+    for (int i=0;i<limit;++i) {
         auto next=freeStep(r,b,dt);
         auto t=groundFraction(r,b.pos,next.pos);
         if (t<=1) return b.pos.x+(next.pos.x-b.pos.x)*t;
@@ -59,6 +60,9 @@ double netHeight(const Rules& r,double y) {
 }
 bool inCourt(const Rules& r,Vec p) {
     return std::abs(p.x)<=r.halfLength+1e-9 && std::abs(p.y)<=r.halfWidth+1e-9;
+}
+int flightStepLimit(const Rules& r) {
+    return static_cast<int>(std::ceil(r.maxFlight*r.hz));
 }
 Impact advance(const Rules& r,Ball& b,double dt) {
     if (b.ignoringTape && std::abs(b.pos.x)>r.radius+r.netThickness*0.5+1e-7) b.ignoringTape=false;
@@ -91,11 +95,12 @@ Forecast predict(const Rules& r,Ball b) {
     f.samples.push_back({0,b.pos,b.vel});
     f.apex=b.pos.z;
     double dt=1/r.hz;
-    for (int i=0;i<static_cast<int>(std::ceil(r.maxFlight*r.hz));++i) {
+    const int limit=flightStepLimit(r);
+    for (int i=0;i<limit;++i) {
         Vec prior=b.pos;
         auto impact=advance(r,b,dt);
         if (impact.tape) f.clippedTape=true;
-        f.duration+=dt*impact.fraction;
+        f.duration=(i+impact.fraction)/r.hz;
         f.apex=std::max(f.apex,b.pos.z);
         if (prior.x*b.pos.x<=0 && prior.x!=b.pos.x)
             f.netZ=prior.z+(b.pos.z-prior.z)*(-prior.x/(b.pos.x-prior.x));

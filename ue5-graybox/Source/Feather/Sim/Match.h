@@ -79,6 +79,7 @@ private:
     Rules cfg;
     State s{};
     Forecast path{};
+    int flightSteps{};
     Random rng;
     std::vector<Event> notices;
     void setServe(Side server);

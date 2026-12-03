@@ -34,6 +34,7 @@ struct Forecast {
 };
 double netHeight(const Rules& r,double y);
 bool inCourt(const Rules& r,Vec p);
+int flightStepLimit(const Rules& r);
 Impact advance(const Rules& r,Ball& ball,double dt);
 Forecast predict(const Rules& r,Ball start);
 Vec launchVelocity(const Rules& r,Vec from,Vec aim,double angle,double minSpeed,double maxSpeed);

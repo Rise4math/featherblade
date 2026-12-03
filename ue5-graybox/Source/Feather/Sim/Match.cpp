@@ -120,6 +120,7 @@ void Match::move(Side side,const Intent& input,double dt) {
 void Match::send(Side side,Vec velocity,Shot shot,EventKind kind,bool service) {
     s.ball.vel=velocity; s.ball.ignoringTape=false;
     s.last=side; s.phase=Phase::Rally; s.serviceFlight=service; s.flightTime=0;
+    flightSteps=0;
     ++s.flightId; ++s.strokes;
     path=predict(cfg,s.ball);
     for (auto& a : s.players) { a.pending=Action::None; a.bufferLeft=0; }
@@ -222,11 +223,12 @@ void Match::tick(const std::array<Intent,2>& inputs) {
     // The last dash movement still extends reach for this step's swing.
     for (auto& a:s.players) a.dashLeft=remaining(a.dashLeft,dt);
     auto collision=advance(cfg,s.ball,dt);
-    s.flightTime+=dt*collision.fraction;
+    s.flightTime=(flightSteps+collision.fraction)/cfg.hz;
+    ++flightSteps;
     if (const auto& tape=collision.tape) notices.push_back({EventKind::Tape,s.last,Shot::Clear,tape->pos,tape->vel});
     if (collision.kind==Contact::Ground || collision.kind==Contact::Net) {
         scorePoint(judge(cfg,s,collision.kind,s.ball.pos),collision.kind);
-    } else if (s.flightTime>=cfg.maxFlight) {
+    } else if (flightSteps>=flightStepLimit(cfg)) {
         scorePoint({other(s.last),Fault::Out},Contact::None);
     }
 }

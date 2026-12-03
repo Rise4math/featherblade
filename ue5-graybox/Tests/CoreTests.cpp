@@ -244,6 +244,7 @@ void pointCues(const Rules& r) {
     checkPointCue(net,Contact::Net,Fault::Net,Side::Far);
 
     auto timeoutRules=r;
+    timeoutRules.hz=60;
     timeoutRules.drag=0;
     timeoutRules.maxFlight=3;
     timeoutRules.weakError=0;
@@ -257,11 +258,20 @@ void pointCues(const Rules& r) {
     auto clear=stroke(timeout,Side::Far,Shot::Clear,Action::Counter);
     clear.aim.x=-r.halfLength;
     timeout.tick({Intent{},clear});
-    check(timeout.state().last==Side::Far && timeout.forecast().end==Contact::None,"fixture did not produce a long return");
-    finishFlight(timeout);
+    const auto& forecast=timeout.forecast();
+    check(timeout.state().last==Side::Far && forecast.end==Contact::None,"fixture did not produce a long return");
+    check(forecast.samples.size()==181,"forecast did not use the 3-second flight limit");
+    // A return already integrates one step in the tick that hits the shuttle.
+    for (size_t sample=2;sample<forecast.samples.size();++sample) {
+        check(timeout.state().phase==Phase::Rally,"flight ended before the final predicted step");
+        timeout.tick({});
+    }
+    check(timeout.state().phase==Phase::Point,"flight exceeded the final predicted step");
     checkPointCue(timeout,Contact::None,Fault::Out,Side::Near);
+    check(close(timeout.state().flightTime,forecast.duration) && (timeout.state().ball.pos-forecast.landing).size()<1e-8,
+        "flight timeout did not match the predicted position and time");
     check(timeout.state().ball.pos.z>r.radius,"timed-out shot already reached the floor");
-    std::cout<<"PASS point cues distinguish ground, net and flight timeout\n";
+    std::cout<<"PASS point cues distinguish ground, net and flight timeout on the predicted step\n";
 }
 
 void combat(const Rules& r) {
