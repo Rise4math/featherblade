@@ -39,8 +39,8 @@ def main():
 
     for label, script, extra in selected:
         if not script.is_file():
-            print(f"SKIP {label}: missing {script.relative_to(project_dir)}")
-            continue
+            print(f"FAIL {label}: missing {script.relative_to(project_dir)}", file=sys.stderr)
+            return 1
         cmd = [sys.executable, str(script), action_flag]
         if args.verify:
             if args.strict_sha:

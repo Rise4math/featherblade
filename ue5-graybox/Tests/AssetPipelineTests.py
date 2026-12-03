@@ -2,6 +2,7 @@ from contextlib import redirect_stderr, redirect_stdout
 import io
 import py_compile
 import runpy
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -62,6 +63,27 @@ class AssetPipelineTests(unittest.TestCase):
         self.assertEqual(status, 0)
         self.assertIn("PASS all 2 UE5 import tasks produced objects", stdout)
         self.assertEqual(stderr, "")
+
+    def test_asset_build_fails_when_a_selected_generator_is_missing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            project = Path(directory)
+            build = project / "Scripts" / BUILD_ASSETS.name
+            build.parent.mkdir()
+            shutil.copyfile(BUILD_ASSETS, build)
+            for path in ("Art/CourtAndGear/build_court_gear.py", "Art/Animations/build_animations.py"):
+                generator = project / path
+                generator.parent.mkdir(parents=True)
+                generator.write_text("raise SystemExit(0)\n", encoding="utf-8")
+
+            for mode in ("--render", "--verify"):
+                with self.subTest(mode=mode):
+                    result = subprocess.run(
+                        [sys.executable, str(build), mode, "--only", "art"],
+                        capture_output=True, text=True, timeout=30,
+                    )
+                    self.assertNotEqual(result.returncode, 0, result.stdout)
+                    self.assertNotIn("PASS build-assets", result.stdout)
+                    self.assertIn("Art/Characters/build_characters.py", result.stderr)
 
     def test_art_render_verify_and_dry_run_manifest(self):
         render = subprocess.run(
