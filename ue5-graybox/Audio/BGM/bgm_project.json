@@ -1,0 +1,76 @@
+{
+  "project": "Folded Feather: Tower of the Lost Wind - Original BGM",
+  "issue": 8,
+  "sampleRate": 48000,
+  "bitDepth": 16,
+  "channels": 2,
+  "format": "PCM WAV",
+  "targetPeakDbfs": -2.0,
+  "tracks": [
+    {
+      "id": "normal_match",
+      "file": "BGM_Normal_Match_Loop.wav",
+      "trigger": "Phase::Serve / Phase::Rally (!bBoss)",
+      "bpm": 124,
+      "timeSignature": "4/4",
+      "bars": 8,
+      "loop": true,
+      "transitionBeat": 4,
+      "key": "D Dorian",
+      "bassNotes": [38, 38, 41, 43, 45, 43, 41, 40],
+      "arpPattern": [62, 65, 69, 72, 74, 72, 69, 65],
+      "chords": [[50, 57, 62], [53, 57, 60], [55, 60, 62], [52, 57, 60]],
+      "intensity": 0.65
+    },
+    {
+      "id": "boss_phase1",
+      "file": "BGM_Boss_Phase1_Loop.wav",
+      "trigger": "bBoss && !bBossPhase2",
+      "bpm": 132,
+      "timeSignature": "4/4",
+      "bars": 8,
+      "loop": true,
+      "transitionBeat": 2,
+      "key": "E Phrygian",
+      "bassNotes": [40, 40, 41, 40, 43, 41, 40, 38],
+      "arpPattern": [64, 65, 71, 72, 76, 72, 71, 65],
+      "chords": [[52, 59, 64], [53, 60, 65], [55, 62, 67], [52, 59, 64]],
+      "intensity": 0.82
+    },
+    {
+      "id": "boss_phase2",
+      "file": "BGM_Boss_Phase2_Loop.wav",
+      "trigger": "OnFeatherCue(BossPhase) / bBossPhase2",
+      "bpm": 144,
+      "timeSignature": "4/4",
+      "bars": 8,
+      "loop": true,
+      "transitionBeat": 1,
+      "key": "E Harmonic Minor",
+      "bassNotes": [40, 40, 43, 45, 47, 45, 43, 42],
+      "arpPattern": [64, 67, 71, 75, 76, 79, 76, 71],
+      "chords": [[52, 59, 67], [55, 62, 71], [57, 64, 72], [59, 66, 75]],
+      "intensity": 1.00
+    },
+    {
+      "id": "stinger_victory",
+      "file": "BGM_Stinger_Victory.wav",
+      "trigger": "OnFeatherCue(MatchEnd) && Event.Phase == Won",
+      "bpm": 124,
+      "timeSignature": "4/4",
+      "bars": 2,
+      "loop": false,
+      "key": "D Major"
+    },
+    {
+      "id": "stinger_defeat",
+      "file": "BGM_Stinger_Defeat.wav",
+      "trigger": "OnFeatherCue(MatchEnd) && Event.Phase == Lost",
+      "bpm": 108,
+      "timeSignature": "4/4",
+      "bars": 2,
+      "loop": false,
+      "key": "D Minor"
+    }
+  ]
+}

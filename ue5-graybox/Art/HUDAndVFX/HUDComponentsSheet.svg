@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <style>
+      .bg { fill: #091015; }
+      .card { fill: #0E171D; stroke: #1F3842; stroke-width: 1.5; rx: 10; }
+      .panel { fill: #060B0E; stroke: #1F3842; stroke-width: 1.5; }
+      .h1 { font-family: 'Inter', 'Noto Sans SC', sans-serif; font-size: 28px; font-weight: 700; fill: #F0F7F5; }
+      .sub { font-family: 'Inter', 'Noto Sans SC', sans-serif; font-size: 14px; fill: #8CA5AE; }
+      .sec { font-family: 'Inter', 'Noto Sans SC', sans-serif; font-size: 15px; font-weight: 700; fill: #45CCFA; }
+      .w { font-family: 'Inter', 'Noto Sans SC', sans-serif; fill: #F0F7F5; }
+      .m { font-family: 'Inter', 'Noto Sans SC', sans-serif; fill: #9EB5BD; }
+      .c { font-family: 'Inter', 'Noto Sans SC', sans-serif; fill: #45CCFA; }
+      .r { font-family: 'Inter', 'Noto Sans SC', sans-serif; fill: #FF7A57; }
+      .g { font-family: 'Inter', 'Noto Sans SC', sans-serif; fill: #70FFB8; }
+      .a { font-family: 'Inter', 'Noto Sans SC', sans-serif; fill: #FFC247; }
+    </style>
+  </defs>
+
+  <rect width="1920" height="1080" class="bg"/>
+  <text x="48" y="54" class="h1">HUD 可编辑组件套件 — 《折羽远征：失风之塔》(Issue #3)</text>
+  <text x="48" y="78" class="sub">基准画布 1280×720（16:9 等比缩放至 1920×1080 · 1.5×）· 全部字段严格映射 FFeatherFrame</text>
+
+  <!-- Row 1: Scoreboard + Opponent + Settings -->
+  <rect x="48" y="102" width="1824" height="220" class="card"/>
+  <text x="72" y="132" class="sec">01 / 顶部战斗信息栏（安全高度 ≤ 100 px @ 720p）</text>
+
+  <!-- Scoreboard Normal -->
+  <g transform="translate(72,154)">
+    <rect width="342" height="80" class="panel"/>
+    <rect width="171" height="2.5" fill="#45CCFA"/>
+    <rect x="171" width="171" height="2.5" fill="#FF7A57"/>
+    <text x="79" y="24" text-anchor="middle" font-size="12" font-weight="700" class="c">YOU</text>
+    <text x="263" y="24" text-anchor="middle" font-size="12" font-weight="700" class="r">CHALLENGER</text>
+    <text x="79" y="64" text-anchor="middle" font-size="34" font-weight="800" class="w">5</text>
+    <text x="263" y="64" text-anchor="middle" font-size="34" font-weight="800" class="w">3</text>
+    <text x="171" y="54" text-anchor="middle" font-size="12" class="m">MATCH 1</text>
+    <text x="0" y="104" font-size="12" class="m">普通对局 · 342×80 @720p (513×120 @1080p)</text>
+  </g>
+
+  <!-- Scoreboard Boss Phase II -->
+  <g transform="translate(454,154)">
+    <rect width="342" height="80" class="panel" stroke="#FFC247"/>
+    <rect width="171" height="2.5" fill="#45CCFA"/>
+    <rect x="171" width="171" height="2.5" fill="#FF3B30"/>
+    <text x="79" y="24" text-anchor="middle" font-size="12" font-weight="700" class="c">YOU</text>
+    <text x="263" y="24" text-anchor="middle" font-size="12" font-weight="700" class="r">TOWER KEEPER</text>
+    <text x="79" y="64" text-anchor="middle" font-size="34" font-weight="800" class="w">4</text>
+    <text x="263" y="64" text-anchor="middle" font-size="34" font-weight="800" class="w">4</text>
+    <rect x="134" y="38" width="74" height="22" rx="4" fill="#FFC247" fill-opacity="0.18" stroke="#FFC247"/>
+    <text x="171" y="53" text-anchor="middle" font-size="11" font-weight="700" class="a">PHASE II</text>
+    <text x="0" y="104" font-size="12" class="m">塔守二阶段 · bBoss=true &amp; bBossPhase2=true</text>
+  </g>
+
+  <!-- Opponent Balance -->
+  <g transform="translate(836,154)">
+    <rect width="252" height="63" class="panel"/>
+    <text x="14" y="21" font-size="11" class="m">OPPONENT BALANCE</text>
+    <text x="238" y="21" text-anchor="end" font-size="11" class="w">68</text>
+    <rect x="14" y="29" width="224" height="5" fill="#1F3842"/>
+    <rect x="14" y="29" width="152" height="5" fill="#FF7A57"/>
+    <text x="14" y="52" font-size="11" font-weight="700" class="r">ATTACKING</text>
+    <text x="0" y="104" font-size="12" class="m">对手重心与战术 · 252×63 @720p</text>
+  </g>
+
+  <!-- Settings Panel -->
+  <g transform="translate(1128,154)">
+    <rect width="228" height="63" class="panel"/>
+    <text x="14" y="24" font-size="11" class="w">K   DIFFICULTY    STANDARD</text>
+    <text x="14" y="48" font-size="11" class="m">T   LANDING AID    ON</text>
+    <text x="0" y="104" font-size="12" class="m">难度与辅助开关 · 228×63 @720p</text>
+  </g>
+
+  <!-- Feedback Toast -->
+  <g transform="translate(1396,154)">
+    <rect width="380" height="33" class="panel" stroke="#FFC247"/>
+    <text x="190" y="21" text-anchor="middle" font-size="13" font-weight="700" class="a">PERFECT COUNTER  /  AP GAINED</text>
+    <rect y="44" width="284" height="36" class="panel" stroke="#70FFB8"/>
+    <text x="142" y="67" text-anchor="middle" font-size="13" font-weight="700" class="g">COUNTER NOW  [RMB]</text>
+    <text x="0" y="104" font-size="12" class="m">事件横幅 &amp; 精准窗口提示</text>
+  </g>
+
+  <!-- Row 2: Bottom Player Gauges + Shot Selector + Landing Aid -->
+  <rect x="48" y="342" width="1824" height="250" class="card"/>
+  <text x="72" y="372" class="sec">02 / 底部玩家资源、五种球路与奥义区（安全高度 ≤ 155 px @ 720p）</text>
+
+  <!-- Player Meters -->
+  <g transform="translate(72,396)">
+    <rect width="252" height="108" class="panel"/>
+    <text x="14" y="22" font-size="11" class="m">BALANCE</text>
+    <text x="238" y="22" text-anchor="end" font-size="11" class="w">86</text>
+    <rect x="14" y="29" width="224" height="5" fill="#1F3842"/>
+    <rect x="14" y="29" width="193" height="5" fill="#45CCFA"/>
+    <text x="14" y="54" font-size="11" class="m">STAMINA</text>
+    <text x="238" y="54" text-anchor="end" font-size="11" class="w">72</text>
+    <rect x="14" y="61" width="224" height="5" fill="#1F3842"/>
+    <rect x="14" y="61" width="161" height="5" fill="#70FFB8"/>
+    <text x="14" y="86" font-size="11" class="m">AP</text>
+    <text x="238" y="86" text-anchor="end" font-size="11" class="a">64</text>
+    <rect x="14" y="93" width="224" height="5" fill="#1F3842"/>
+    <rect x="14" y="93" width="143" height="5" fill="#FFC247"/>
+    <text x="0" y="136" font-size="12" class="m">玩家三连条 · 252×108 @720p（AP≥60 变琥珀金）</text>
+  </g>
+
+  <!-- 5-Shot Selector + Gale Break + Blessing -->
+  <g transform="translate(384,396)">
+    <text x="4" y="-8" font-size="12" font-weight="700" class="a">BLESSING  /  THUNDER</text>
+    <rect width="348" height="80" class="panel"/>
+    <text x="14" y="22" font-size="12" font-weight="700" class="a">Q  GALE BREAK READY</text>
+    <g transform="translate(8,33)">
+      <rect x="0" width="63" height="36" fill="#124759"/>
+      <rect x="0" width="63" height="2" fill="#45CCFA"/>
+      <text x="31" y="14" text-anchor="middle" font-size="10" class="c">1</text>
+      <text x="31" y="29" text-anchor="middle" font-size="10" class="w">CLEAR</text>
+
+      <rect x="68" width="63" height="36" fill="#0B1318"/>
+      <text x="99" y="14" text-anchor="middle" font-size="10" class="m">2</text>
+      <text x="99" y="29" text-anchor="middle" font-size="10" class="w">SMASH</text>
+
+      <rect x="136" width="63" height="36" fill="#0B1318"/>
+      <text x="167" y="14" text-anchor="middle" font-size="10" class="m">3</text>
+      <text x="167" y="29" text-anchor="middle" font-size="10" class="w">DROP</text>
+
+      <rect x="204" width="63" height="36" fill="#0B1318"/>
+      <text x="235" y="14" text-anchor="middle" font-size="10" class="m">4</text>
+      <text x="235" y="29" text-anchor="middle" font-size="10" class="w">DRIVE</text>
+
+      <rect x="272" width="63" height="36" fill="#0B1318"/>
+      <text x="303" y="14" text-anchor="middle" font-size="10" class="m">5</text>
+      <text x="303" y="29" text-anchor="middle" font-size="10" class="w">NET</text>
+    </g>
+    <text x="0" y="114" font-size="12" class="m">五种球路 + 奥义就绪 + 祝福徽标 · 348×80 @720p</text>
+  </g>
+
+  <!-- Landing Aid States -->
+  <g transform="translate(804,396)">
+    <rect width="230" height="38" class="panel" stroke="#FFC221"/>
+    <text x="115" y="24" text-anchor="middle" font-size="13" font-weight="700" class="a">LANDING  0.6 s  /  IN</text>
+
+    <rect y="52" width="230" height="38" class="panel" stroke="#FC4730"/>
+    <text x="115" y="76" text-anchor="middle" font-size="13" font-weight="700" class="r">LANDING  0.8 s  /  OUT</text>
+    <text x="0" y="122" font-size="12" class="m">落点倒计时与界内/界外提示</text>
+  </g>
+
+  <!-- Scaling Matrix -->
+  <g transform="translate(1100,396)">
+    <rect width="740" height="148" rx="8" fill="#0B141A" stroke="#1F3842"/>
+    <text x="20" y="28" font-size="14" font-weight="700" class="w">常见 16:9 分辨率缩放与视线核对</text>
+    <text x="20" y="56" font-size="13" class="m">• 1280×720  (Scale = 1.00×)：顶部 98 px，底部 151 px，中央净视窗高 471 px (65.4%)</text>
+    <text x="20" y="82" font-size="13" class="m">• 1920×1080 (Scale = 1.50×)：顶部 147 px，底部 226 px，中央净视窗高 707 px (65.4%)</text>
+    <text x="20" y="108" font-size="13" class="m">• 2560×1440 (Scale = 2.00×)：等比矢量化无锯齿；所有可点击按钮最小命中区 ≥ 44×44 pt</text>
+    <text x="20" y="134" font-size="13" class="g">• 核对结果：球网顶带、远端塔守与近端落点全部落入中央 65.4% 无遮挡视窗</text>
+  </g>
+
+  <!-- Row 3: Modal Screens (Blessing & Match End) -->
+  <rect x="48" y="612" width="1824" height="420" class="card"/>
+  <text x="72" y="642" class="sec">03 / 祝福选择与远征结算弹窗（676×247 @ 720p）</text>
+
+  <!-- Blessing Modal -->
+  <g transform="translate(72,668)">
+    <rect width="676" height="247" class="panel"/>
+    <rect width="676" height="2.5" fill="#45CCFA"/>
+    <text x="338" y="48" text-anchor="middle" font-size="22" font-weight="800" class="w">CHOOSE A BLESSING</text>
+    <text x="338" y="76" text-anchor="middle" font-size="13" class="m">Your choice applies against the Tower Keeper.</text>
+
+    <!-- Wind -->
+    <g transform="translate(26,112)">
+      <rect width="200" height="96" fill="#101F26" stroke="#45CCFA"/>
+      <rect width="200" height="3" fill="#45CCFA"/>
+      <text x="100" y="34" text-anchor="middle" font-size="15" font-weight="700" class="c">1  WIND</text>
+      <text x="100" y="62" text-anchor="middle" font-size="12" class="m">Move and recover faster</text>
+    </g>
+    <!-- Thunder -->
+    <g transform="translate(238,112)">
+      <rect width="200" height="96" fill="#101F26" stroke="#FFC247"/>
+      <rect width="200" height="3" fill="#FFC247"/>
+      <text x="100" y="34" text-anchor="middle" font-size="15" font-weight="700" class="a">2  THUNDER</text>
+      <text x="100" y="62" text-anchor="middle" font-size="12" class="m">Attacks break more balance</text>
+    </g>
+    <!-- Mirror -->
+    <g transform="translate(450,112)">
+      <rect width="200" height="96" fill="#101F26" stroke="#70FFB8"/>
+      <rect width="200" height="3" fill="#70FFB8"/>
+      <text x="100" y="34" text-anchor="middle" font-size="15" font-weight="700" class="g">3  MIRROR</text>
+      <text x="100" y="62" text-anchor="middle" font-size="12" class="m">Counters yield more AP</text>
+    </g>
+    <text x="0" y="280" font-size="12" class="m">Phase == Blessing · 支持鼠标点击与 1 / 2 / 3 快捷键</text>
+  </g>
+
+  <!-- Expedition Complete Modal -->
+  <g transform="translate(804,668)">
+    <rect width="480" height="247" class="panel"/>
+    <rect width="480" height="2.5" fill="#70FFB8"/>
+    <text x="240" y="54" text-anchor="middle" font-size="24" font-weight="800" class="g">EXPEDITION COMPLETE</text>
+    <text x="240" y="100" text-anchor="middle" font-size="28" font-weight="700" class="w">7  -  5</text>
+    <rect x="128" y="142" width="224" height="58" fill="#122930" stroke="#70FFB8"/>
+    <text x="240" y="177" text-anchor="middle" font-size="16" font-weight="700" class="w">RESTART  [R]</text>
+    <text x="0" y="280" font-size="12" class="m">Phase == Won · 胜利结算态</text>
+  </g>
+
+  <!-- Expedition Lost Modal -->
+  <g transform="translate(1332,668)">
+    <rect width="480" height="247" class="panel"/>
+    <rect width="480" height="2.5" fill="#FF7A57"/>
+    <text x="240" y="54" text-anchor="middle" font-size="24" font-weight="800" class="r">EXPEDITION LOST</text>
+    <text x="240" y="100" text-anchor="middle" font-size="28" font-weight="700" class="w">4  -  7</text>
+    <rect x="128" y="142" width="224" height="58" fill="#122930" stroke="#FF7A57"/>
+    <text x="240" y="177" text-anchor="middle" font-size="16" font-weight="700" class="w">RESTART  [R]</text>
+    <text x="0" y="280" font-size="12" class="m">Phase == Lost · 失败结算态</text>
+  </g>
+</svg>

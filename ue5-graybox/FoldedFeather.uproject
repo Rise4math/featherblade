@@ -1,0 +1,10 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.6",
+  "Category": "Games",
+  "Description": "Folded Feather: Tower of the Lost Wind. Graybox V0.1.",
+  "Modules": [
+    { "Name": "Feather", "Type": "Runtime", "LoadingPhase": "Default" },
+    { "Name": "FeatherEditor", "Type": "Editor", "LoadingPhase": "Default" }
+  ]
+}

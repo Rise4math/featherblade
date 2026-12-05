@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <style>
+      .bg { fill: #091015; }
+      .card { fill: #0E171D; stroke: #1F3842; stroke-width: 1.5; rx: 10; }
+      .h1 { font-family: 'Inter', 'Noto Sans SC', sans-serif; font-size: 26px; font-weight: 700; fill: #F0F7F5; }
+      .sub { font-family: 'Inter', 'Noto Sans SC', sans-serif; font-size: 14px; fill: #8CA5AE; }
+      .sec { font-family: 'Inter', 'Noto Sans SC', sans-serif; font-size: 15px; font-weight: 700; fill: #45CCFA; }
+      .lbl { font-family: 'Inter', 'Noto Sans SC', sans-serif; font-size: 14px; font-weight: 700; fill: #F0F7F5; }
+      .meta { font-family: 'Inter', 'Menlo', monospace; font-size: 12px; fill: #9EB5BD; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" class="bg"/>
+  <text x="44" y="52" class="h1">落点与精准反击 VFX 反馈规范（含无特效降级状态）</text>
+  <text x="44" y="76" class="sub">Issue #3 · 事件接口 OnFeatherCue(Event) · 落点与精准反馈在颜色、形状、空间层级上完全分离</text>
+
+  <!-- 5 VFX Cue Cards -->
+  <!-- 1. Perfect -->
+  <g transform="translate(44,104)">
+    <rect width="292" height="390" class="card"/>
+    <rect x="16" y="16" width="260" height="176" rx="8" fill="#071314" stroke="#70FFB8" stroke-width="1.5"/>
+    <!-- Diamond shockwave -->
+    <polygon points="146,42 208,104 146,166 84,104" fill="#70FFB8" fill-opacity="0.14" stroke="#70FFB8" stroke-width="3"/>
+    <polygon points="146,66 184,104 146,142 108,104" fill="none" stroke="#F0F7F5" stroke-width="2"/>
+    <circle cx="146" cy="104" r="8" fill="#F0F7F5"/>
+    <text x="20" y="222" class="lbl">1. Perfect（精准反击）</text>
+    <text x="20" y="246" class="meta">颜色：#70FFB8 薄荷绿</text>
+    <text x="20" y="266" class="meta">时长：280 ms 菱形冲击环</text>
+    <text x="20" y="286" class="meta">挂点：Event.Contact</text>
+    <text x="20" y="314" class="meta">无特效降级：</text>
+    <text x="20" y="334" class="meta">• 菱形准星闪白 120 ms</text>
+    <text x="20" y="354" class="meta">• 顶部 PERFECT COUNTER 横幅</text>
+  </g>
+
+  <!-- 2. DashRescue -->
+  <g transform="translate(350,104)">
+    <rect width="292" height="390" class="card"/>
+    <rect x="16" y="16" width="260" height="176" rx="8" fill="#071219" stroke="#45CCFA" stroke-width="1.5"/>
+    <path d="M 52,148 Q 130,136 226,64" fill="none" stroke="#45CCFA" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 64,162 Q 142,150 232,84" fill="none" stroke="#45CCFA" stroke-width="2.5" opacity="0.55"/>
+    <circle cx="226" cy="64" r="7" fill="#F0F7F5"/>
+    <text x="20" y="222" class="lbl">2. DashRescue（冲刺救球）</text>
+    <text x="20" y="246" class="meta">颜色：#45CCFA 疾风青</text>
+    <text x="20" y="266" class="meta">时长：240 ms 逆速度风弧</text>
+    <text x="20" y="286" class="meta">方向：-Normalize(Velocity)</text>
+    <text x="20" y="314" class="meta">无特效降级：</text>
+    <text x="20" y="334" class="meta">• 体能条边框闪烁 150 ms</text>
+    <text x="20" y="354" class="meta">• 顶部 DASH SAVE 横幅</text>
+  </g>
+
+  <!-- 3. Skill -->
+  <g transform="translate(656,104)">
+    <rect width="292" height="390" class="card"/>
+    <rect x="16" y="16" width="260" height="176" rx="8" fill="#141108" stroke="#FFC247" stroke-width="1.5"/>
+    <path d="M 48,136 C 102,74 176,144 236,68" fill="none" stroke="#FFC247" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 48,136 C 102,158 176,58 236,68" fill="none" stroke="#45CCFA" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="236" cy="68" r="9" fill="#FFC247"/>
+    <text x="20" y="222" class="lbl">3. Skill（奥义「破风」）</text>
+    <text x="20" y="246" class="meta">颜色：#FFC247 + #45CCFA</text>
+    <text x="20" y="266" class="meta">时长：550 ms 双螺旋尾迹</text>
+    <text x="20" y="286" class="meta">挂点：BP_ShuttleView 原点</text>
+    <text x="20" y="314" class="meta">无特效降级：</text>
+    <text x="20" y="334" class="meta">• 球头自发光提亮 1.5×</text>
+    <text x="20" y="354" class="meta">• 顶部 GALE BREAK 横幅</text>
+  </g>
+
+  <!-- 4. Tape -->
+  <g transform="translate(962,104)">
+    <rect width="292" height="390" class="card"/>
+    <rect x="16" y="16" width="260" height="176" rx="8" fill="#101518" stroke="#E3E3D4" stroke-width="1.5"/>
+    <line x1="36" y1="104" x2="256" y2="104" stroke="#E3E3D4" stroke-width="6"/>
+    <ellipse cx="146" cy="104" rx="44" ry="14" fill="none" stroke="#F0F7F5" stroke-width="2.5"/>
+    <circle cx="146" cy="104" r="6" fill="#F0F7F5"/>
+    <text x="20" y="222" class="lbl">4. Tape（擦网）</text>
+    <text x="20" y="246" class="meta">颜色：#E3E3D4 网带白</text>
+    <text x="20" y="266" class="meta">时长：220 ms 横向涟漪</text>
+    <text x="20" y="286" class="meta">挂点：Event.Contact</text>
+    <text x="20" y="314" class="meta">无特效降级：</text>
+    <text x="20" y="334" class="meta">• 网带接触段高光 160 ms</text>
+    <text x="20" y="354" class="meta">• 顶部 TAPE CLIP 横幅</text>
+  </g>
+
+  <!-- 5. BossPhase -->
+  <g transform="translate(1268,104)">
+    <rect width="288" height="390" class="card"/>
+    <rect x="16" y="16" width="256" height="176" rx="8" fill="#190B0C" stroke="#FF3B30" stroke-width="1.5"/>
+    <ellipse cx="144" cy="134" rx="82" ry="24" fill="#FF3B30" fill-opacity="0.2" stroke="#FFC247" stroke-width="3"/>
+    <rect x="120" y="42" width="48" height="92" fill="#FF3B30" fill-opacity="0.25" stroke="#FF3B30" stroke-width="2"/>
+    <text x="20" y="222" class="lbl">5. BossPhase（塔守二阶段）</text>
+    <text x="20" y="246" class="meta">颜色：#FF3B30 + #FFC247</text>
+    <text x="20" y="266" class="meta">时长：650 ms 地面红金波</text>
+    <text x="20" y="286" class="meta">限制：透明度 ≤ 0.35 不遮球</text>
+    <text x="20" y="314" class="meta">无特效降级：</text>
+    <text x="20" y="334" class="meta">• 切换 Phase II 材质实例</text>
+    <text x="20" y="354" class="meta">• 比分牌 PHASE II 高亮 2.4 s</text>
+  </g>
+
+  <!-- Bottom Panel: Separation Matrix -->
+  <rect x="44" y="518" width="1512" height="340" class="card"/>
+  <text x="68" y="550" class="sec">落点辅助与精准反击反馈的防混淆设计（空间层 + 形状 + 色相三维分离）</text>
+
+  <g transform="translate(68,578)">
+    <rect width="466" height="248" rx="8" fill="#0B141A" stroke="#1F3842"/>
+    <text x="20" y="32" class="lbl">空间层级分离</text>
+    <text x="20" y="64" class="meta">• 瞄准点 (Aim)：远端对方地板 Z = 1.6 cm</text>
+    <text x="20" y="92" class="meta">• 落点预报 (IN/OUT)：近端玩家地板 Z = 1.9 cm</text>
+    <text x="20" y="120" class="meta">• 精准反击窗口：跟随空中球体屏幕坐标（Reticle）</text>
+    <text x="20" y="148" class="meta">• 精准反击爆发：触球点 3D 空间（Z ≈ 1.4–2.5 m）</text>
+    <text x="20" y="186" class="meta">→ 地面落点与空中反击提示永远不在同一平面重叠。</text>
+  </g>
+
+  <g transform="translate(556,578)">
+    <rect width="466" height="248" rx="8" fill="#0B141A" stroke="#1F3842"/>
+    <text x="20" y="32" class="lbl">形状与色相正交表</text>
+    <text x="20" y="64" class="meta">• 瞄准点 Aim：晴空青 #26B8F2 + 实心点单环 (◎)</text>
+    <text x="20" y="92" class="meta">• 界内落点 IN：琥珀黄 #FFC221 + 粗实线双环 (◉)</text>
+    <text x="20" y="120" class="meta">• 界外预报 OUT：朱砂红 #FC4730 + 虚线斜叉 (✕)</text>
+    <text x="20" y="148" class="meta">• 精准反击 Perfect：薄荷绿 #70FFB8 + 菱形框 (◇)</text>
+    <text x="20" y="186" class="meta">→ 任意两项在色相角差 ≥ 55° 且几何拓扑完全不同。</text>
+  </g>
+
+  <g transform="translate(1044,578)">
+    <rect width="488" height="248" rx="8" fill="#0B141A" stroke="#1F3842"/>
+    <text x="20" y="32" class="lbl">无特效降级与接入约定</text>
+    <text x="20" y="64" class="meta">• 所有 Niagara 特效受 bReducedVFX 开关统一门控</text>
+    <text x="20" y="92" class="meta">• 关闭特效时仍保留 HUD 文本、准星变形与材质切换</text>
+    <text x="20" y="120" class="meta">• 不依赖后处理 Bloom，兼容 Graybox DefaultEngine.ini</text>
+    <text x="20" y="148" class="meta">• 接入入口：BP_PlayerView / BP_ShuttleView 的</text>
+    <text x="20" y="172" class="meta">  OnFeatherCue(Event) 蓝图事件节点</text>
+    <text x="20" y="206" class="meta">• 实机验证：待 Mac UE5 实机运行并截图登记</text>
+  </g>
+</svg>
