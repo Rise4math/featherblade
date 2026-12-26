@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <style>
+      .bg { fill: #0B1217; }
+      .card { fill: #101A21; stroke: #223945; stroke-width: 1.5; rx: 10; }
+      .title { font-family: 'Inter', 'Noto Sans SC', sans-serif; font-size: 28px; font-weight: 700; fill: #F0F7F5; }
+      .subtitle { font-family: 'Inter', 'Noto Sans SC', sans-serif; font-size: 14px; fill: #8CA5AE; }
+      .sec { font-family: 'Inter', 'Noto Sans SC', sans-serif; font-size: 16px; font-weight: 700; fill: #45CCFA; letter-spacing: 1px; }
+      .lbl { font-family: 'Inter', 'Noto Sans SC', sans-serif; font-size: 13px; font-weight: 600; fill: #ECF4F2; }
+      .meta { font-family: 'Inter', 'Menlo', monospace; font-size: 11px; fill: #8CA5AE; }
+      .tag { font-family: 'Inter', 'Noto Sans SC', sans-serif; font-size: 11px; font-weight: 600; fill: #0B1217; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" class="bg"/>
+
+  <!-- Header -->
+  <text x="44" y="54" class="title">折羽远征：失风之塔 — 色彩、材质与辨识度基准 (Graybox V0.1)</text>
+  <text x="44" y="78" class="subtitle">Issue #5 · 对齐 Graybox.ini / FeatherViews.cpp / FeatherHUD.cpp · 颜色 + 形状双重编码 · 无第三方版权素材</text>
+  <rect x="1310" y="32" width="246" height="40" rx="6" fill="#13252E" stroke="#45CCFA" stroke-width="1.2"/>
+  <text x="1433" y="57" text-anchor="middle" class="lbl">UE5 LinearColor · FOV 80°</text>
+
+  <!-- Section 1: Court & Environment Palette -->
+  <rect x="44" y="102" width="1512" height="218" class="card"/>
+  <text x="68" y="132" class="sec">01 / 场地与环境材质基准（低明度哑光背景 + 高对比度标线与网带）</text>
+
+  <!-- Swatch 1: Surround -->
+  <g transform="translate(68,150)">
+    <rect width="224" height="86" rx="8" fill="#1A242B" stroke="#364C59"/>
+    <text x="12" y="108" class="lbl">场外护区 Surround</text>
+    <text x="12" y="126" class="meta">#1A242B · Lin(0.10, 0.14, 0.17)</text>
+    <text x="12" y="143" class="meta">Rough 0.90 · Metal 0.00</text>
+  </g>
+  <!-- Swatch 2: Near Court -->
+  <g transform="translate(314,150)">
+    <rect width="224" height="86" rx="8" fill="#144042" stroke="#2D6A6D"/>
+    <text x="12" y="108" class="lbl">近端球场 Near (-X 玩家)</text>
+    <text x="12" y="126" class="meta">#144042 · Lin(0.08, 0.25, 0.26)</text>
+    <text x="12" y="143" class="meta">Rough 0.82 · 哑光防眩</text>
+  </g>
+  <!-- Swatch 3: Far Court -->
+  <g transform="translate(560,150)">
+    <rect width="224" height="86" rx="8" fill="#1F4D4A" stroke="#3A7A75"/>
+    <text x="12" y="108" class="lbl">远端球场 Far (+X 对手)</text>
+    <text x="12" y="126" class="meta">#1F4D4A · Lin(0.12, 0.30, 0.29)</text>
+    <text x="12" y="143" class="meta">Rough 0.80 · 浅一阶区分半场</text>
+  </g>
+  <!-- Swatch 4: Court Line -->
+  <g transform="translate(806,150)">
+    <rect width="224" height="86" rx="8" fill="#DBE0C7" stroke="#A6AE94"/>
+    <text x="12" y="108" class="lbl">单打标线 Lines (4 cm)</text>
+    <text x="12" y="126" class="meta">#DBE0C7 · Lin(0.86, 0.88, 0.78)</text>
+    <text x="12" y="143" class="meta">Rough 0.65 · L* ≥ 84</text>
+  </g>
+  <!-- Swatch 5: Net Mesh -->
+  <g transform="translate(1052,150)">
+    <rect width="224" height="86" rx="8" fill="#576369" stroke="#7A8A91"/>
+    <text x="12" y="108" class="lbl">球网本体与网柱 Net</text>
+    <text x="12" y="126" class="meta">#576369 · Lin(0.34, 0.39, 0.41)</text>
+    <text x="12" y="143" class="meta">Rough 0.75 · 透视不遮挡对手</text>
+  </g>
+  <!-- Swatch 6: Net Tape -->
+  <g transform="translate(1298,150)">
+    <rect width="234" height="86" rx="8" fill="#E3E3D4" stroke="#B5B5A3"/>
+    <text x="12" y="108" class="lbl">网顶白带 Tape (4.5 cm)</text>
+    <text x="12" y="126" class="meta">#E3E3D4 · Lin(0.89, 0.89, 0.83)</text>
+    <text x="12" y="143" class="meta">Rough 0.55 · 明确擦网高度线</text>
+  </g>
+
+  <!-- Section 2: Character & Silhouette Dual Encoding -->
+  <rect x="44" y="340" width="746" height="360" class="card"/>
+  <text x="68" y="370" class="sec">02 / 角色阵营与剪影辨识度（灰盒距离区分）</text>
+
+  <!-- Player Silhouette Card -->
+  <g transform="translate(68,392)">
+    <rect width="166" height="284" rx="8" fill="#0B161C" stroke="#4AC0E5" stroke-width="1.5"/>
+    <!-- Slim wind-blade silhouette -->
+    <circle cx="83" cy="64" r="16" fill="#C9BFA8"/>
+    <polygon points="83,84 106,158 95,158 93,210 73,210 71,158 60,158" fill="#4AC0E5"/>
+    <!-- Shape badge: Upward Chevron -->
+    <polygon points="83,24 94,40 72,40" fill="#4AC0E5"/>
+    <text x="83" y="236" text-anchor="middle" class="lbl">玩家 Player</text>
+    <text x="83" y="254" text-anchor="middle" class="meta">#4AC0E5 · 徽记 ▲</text>
+    <text x="83" y="270" text-anchor="middle" class="meta">修长流线 · 近端 -X</text>
+  </g>
+
+  <!-- Challenger Silhouette Card -->
+  <g transform="translate(248,392)">
+    <rect width="166" height="284" rx="8" fill="#0B161C" stroke="#EF7A59" stroke-width="1.5"/>
+    <!-- Angular shoulder silhouette -->
+    <circle cx="83" cy="64" r="16" fill="#C9BFA8"/>
+    <polygon points="55,90 111,90 102,158 96,210 70,210 64,158" fill="#EF7A59"/>
+    <!-- Shape badge: Diamond -->
+    <polygon points="83,22 93,33 83,44 73,33" fill="#EF7A59"/>
+    <text x="83" y="236" text-anchor="middle" class="lbl">普通对手 Challenger</text>
+    <text x="83" y="254" text-anchor="middle" class="meta">#EF7A59 · 徽记 ◆</text>
+    <text x="83" y="270" text-anchor="middle" class="meta">棱角肩甲 · 远端 +X</text>
+  </g>
+
+  <!-- Boss Phase I Card -->
+  <g transform="translate(428,392)">
+    <rect width="166" height="284" rx="8" fill="#0B161C" stroke="#D4A24C" stroke-width="1.5"/>
+    <!-- Broad crowned silhouette -->
+    <polygon points="68,48 83,34 98,48" fill="#D4A24C"/>
+    <circle cx="83" cy="64" r="17" fill="#C9BFA8"/>
+    <polygon points="44,86 122,86 108,162 100,214 66,214 58,162" fill="#E8563F" stroke="#D4A24C" stroke-width="2"/>
+    <text x="83" y="236" text-anchor="middle" class="lbl">塔守 Phase I</text>
+    <text x="83" y="254" text-anchor="middle" class="meta">#E8563F + #D4A24C</text>
+    <text x="83" y="270" text-anchor="middle" class="meta">宽肩羽冠 · 高 +15%</text>
+  </g>
+
+  <!-- Boss Phase II Card -->
+  <g transform="translate(608,392)">
+    <rect width="162" height="284" rx="8" fill="#180D0F" stroke="#FFC247" stroke-width="2"/>
+    <!-- Flared wing silhouette -->
+    <polygon points="81,46 118,68 106,120 81,96 56,120 44,68" fill="#FFC247" opacity="0.28"/>
+    <polygon points="66,46 81,28 96,46" fill="#FFC247"/>
+    <circle cx="81" cy="64" r="17" fill="#D8CBB8"/>
+    <polygon points="40,84 122,84 108,162 99,214 63,214 54,162" fill="#FF3B30" stroke="#FFC247" stroke-width="2.5"/>
+    <text x="81" y="236" text-anchor="middle" class="lbl">塔守 Phase II</text>
+    <text x="81" y="254" text-anchor="middle" class="meta">#FF3B30 + Emissive</text>
+    <text x="81" y="270" text-anchor="middle" class="meta">风翼展开 · 4 分触发</text>
+  </g>
+
+  <!-- Section 3: Shuttle & Ground Marker Dual Encoding -->
+  <rect x="810" y="340" width="746" height="360" class="card"/>
+  <text x="834" y="370" class="sec">03 / 来球、瞄准、落点与反击窗口（颜色 + 形状双重编码）</text>
+
+  <!-- Row 1: Markers -->
+  <!-- Aim Marker -->
+  <g transform="translate(834,392)">
+    <rect width="224" height="132" rx="8" fill="#144042" stroke="#2D6A6D"/>
+    <circle cx="112" cy="54" r="24" fill="none" stroke="#26B8F2" stroke-width="2.5"/>
+    <circle cx="112" cy="54" r="7" fill="#26B8F2"/>
+    <text x="112" y="102" text-anchor="middle" class="lbl">瞄准点 Aim (◎)</text>
+    <text x="112" y="120" text-anchor="middle" class="meta">#26B8F2 · 实心点 + 细单环</text>
+  </g>
+  <!-- Legal Landing IN -->
+  <g transform="translate(1072,392)">
+    <rect width="224" height="132" rx="8" fill="#144042" stroke="#2D6A6D"/>
+    <circle cx="112" cy="54" r="28" fill="#FFC221" fill-opacity="0.16" stroke="#FFC221" stroke-width="3.5"/>
+    <circle cx="112" cy="54" r="14" fill="none" stroke="#FFC221" stroke-width="2.5"/>
+    <text x="112" y="102" text-anchor="middle" class="lbl">合法落点 IN (◉)</text>
+    <text x="112" y="120" text-anchor="middle" class="meta">#FFC221 · 粗实线双同心环</text>
+  </g>
+  <!-- Out of Bounds OUT -->
+  <g transform="translate(1310,392)">
+    <rect width="222" height="132" rx="8" fill="#1A242B" stroke="#465863"/>
+    <circle cx="111" cy="54" r="28" fill="#FC4730" fill-opacity="0.14" stroke="#FC4730" stroke-width="3" stroke-dasharray="8 6"/>
+    <line x1="97" y1="40" x2="125" y2="68" stroke="#FC4730" stroke-width="4" stroke-linecap="round"/>
+    <line x1="125" y1="40" x2="97" y2="68" stroke="#FC4730" stroke-width="4" stroke-linecap="round"/>
+    <text x="111" y="102" text-anchor="middle" class="lbl">出界预报 OUT (✕)</text>
+    <text x="111" y="120" text-anchor="middle" class="meta">#FC4730 · 虚线环 + 粗斜叉</text>
+  </g>
+
+  <!-- Row 2: Shuttle Reticles -->
+  <g transform="translate(834,544)">
+    <rect width="224" height="132" rx="8" fill="#0B161C" stroke="#223945"/>
+    <circle cx="112" cy="52" r="7" fill="#F7FAF8"/>
+    <line x1="94" y1="52" x2="101" y2="52" stroke="#F0F7F5" stroke-width="2"/>
+    <line x1="123" y1="52" x2="130" y2="52" stroke="#F0F7F5" stroke-width="2"/>
+    <line x1="112" y1="34" x2="112" y2="41" stroke="#F0F7F5" stroke-width="2"/>
+    <line x1="112" y1="63" x2="112" y2="70" stroke="#F0F7F5" stroke-width="2"/>
+    <text x="112" y="102" text-anchor="middle" class="lbl">来球常规追踪</text>
+    <text x="112" y="120" text-anchor="middle" class="meta">#F7FAF8 · 8 px 细十字</text>
+  </g>
+  <g transform="translate(1072,544)">
+    <rect width="224" height="132" rx="8" fill="#0B161C" stroke="#45CCFA"/>
+    <circle cx="112" cy="52" r="7" fill="#F7FAF8"/>
+    <circle cx="112" cy="52" r="20" fill="none" stroke="#45CCFA" stroke-width="2.5"/>
+    <text x="112" y="102" text-anchor="middle" class="lbl">进入击球范围 [LMB]</text>
+    <text x="112" y="120" text-anchor="middle" class="meta">#45CCFA · 12 px 亮青圈</text>
+  </g>
+  <g transform="translate(1310,544)">
+    <rect width="222" height="132" rx="8" fill="#0B161C" stroke="#70FFB8" stroke-width="2"/>
+    <circle cx="111" cy="52" r="7" fill="#F7FAF8"/>
+    <polygon points="111,26 137,52 111,78 85,52" fill="none" stroke="#70FFB8" stroke-width="3"/>
+    <text x="111" y="102" text-anchor="middle" class="lbl">精准反击窗口 [RMB]</text>
+    <text x="111" y="120" text-anchor="middle" class="meta">#70FFB8 · 薄荷绿菱形脉冲</text>
+  </g>
+
+  <!-- Section 4: HUD Tokens, Balance Desaturation & Licensing -->
+  <rect x="44" y="720" width="1512" height="240" class="card"/>
+  <text x="68" y="750" class="sec">04 / HUD 语义色、失衡衰减、光照基准与许可说明</text>
+
+  <g transform="translate(68,772)">
+    <rect width="460" height="164" rx="8" fill="#0B161C" stroke="#223945"/>
+    <text x="18" y="28" class="lbl">HUD 状态条语义色（对齐 FeatherHUD.cpp）</text>
+    <rect x="18" y="44" width="120" height="14" rx="3" fill="#45CCFA"/>
+    <text x="150" y="55" class="meta">BALANCE 重心 · #45CCFA (0.27, 0.80, 0.98)</text>
+    <rect x="18" y="70" width="120" height="14" rx="3" fill="#70FFB8"/>
+    <text x="150" y="81" class="meta">STAMINA 体能 · #70FFB8 (0.44, 1.00, 0.72)</text>
+    <rect x="18" y="96" width="120" height="14" rx="3" fill="#FFC247"/>
+    <text x="150" y="107" class="meta">AP 满额/祝福 · #FFC247 (1.00, 0.76, 0.28)</text>
+    <rect x="18" y="122" width="120" height="14" rx="3" fill="#FF7A57"/>
+    <text x="150" y="133" class="meta">OPPONENT / 警告 · #FF7A57 (1.00, 0.48, 0.34)</text>
+  </g>
+
+  <g transform="translate(552,772)">
+    <rect width="470" height="164" rx="8" fill="#0B161C" stroke="#223945"/>
+    <text x="18" y="28" class="lbl">重心失衡色相退化 &amp; 灰盒光照约束</text>
+    <text x="18" y="54" class="meta">• Balance 100 → 0：角色材质向 #5E473D (0.37, 0.28, 0.24) 线性插值</text>
+    <text x="18" y="76" class="meta">• 禁用 AutoExposure / Bloom / MotionBlur / Lumen，保持稳定读数</text>
+    <text x="18" y="98" class="meta">• 主光 GrayboxKey: (-48°, -42°), Intensity 3.6（提供明确地面投影）</text>
+    <text x="18" y="120" class="meta">• 补光 GrayboxFill: (-35°, 137°), Intensity 1.2, No Shadows</text>
+    <text x="18" y="142" class="meta">• 材质槽约定：Element 0 统一暴露 Color 向量参数供运行时着色</text>
+  </g>
+
+  <g transform="translate(1046,772)">
+    <rect width="486" height="164" rx="8" fill="#0B161C" stroke="#223945"/>
+    <text x="18" y="28" class="lbl">素材来源、字体许可与可替换项</text>
+    <text x="18" y="54" class="meta">• 图形来源：100% 原创矢量 SVG，无外部版权素材</text>
+    <text x="18" y="76" class="meta">• 字体许可：Inter + Noto Sans SC（均属 SIL OFL 1.1）</text>
+    <text x="18" y="98" class="meta">• 默认回退：UE5 内置 GEngine-&gt;GetMediumFont()</text>
+    <text x="18" y="120" class="meta">• 替换项：地面 Decal 替换圆柱标记；Boss Phase II 叠加自发光槽</text>
+    <text x="18" y="142" class="meta">• 实机验证：待 Mac UE5 编辑器导入后登记至 Reports/Verification.md</text>
+  </g>
+</svg>

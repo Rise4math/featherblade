@@ -1,0 +1,45 @@
+name: Graybox audio assets
+
+on:
+  pull_request:
+    paths:
+      - ue5-graybox/Audio/**
+      - .github/workflows/graybox-audio.yml
+  push:
+    branches: [main]
+    paths:
+      - ue5-graybox/Audio/**
+      - .github/workflows/graybox-audio.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Render and check audio exports
+        working-directory: ue5-graybox
+        run: |
+          for seed in 11 999; do
+            exports="$RUNNER_TEMP/graybox-audio-$seed"
+            PYTHONHASHSEED="$seed" python3 -B Audio/SFX/render_sfx.py --render --out-dir "$exports/SFX"
+            PYTHONHASHSEED="$seed" python3 -B Audio/BGM/render_bgm.py --render --stems --audition-3x --out-dir "$exports/BGM"
+          done
+          exports="$RUNNER_TEMP/graybox-audio-11"
+          diff -qr "$exports" "$RUNNER_TEMP/graybox-audio-999"
+          python3 -B Audio/SFX/render_sfx.py --verify --out-dir "$exports/SFX"
+          python3 -B Audio/BGM/render_bgm.py --verify --out-dir "$exports/BGM"
+      - name: Upload WAV files for audition
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: graybox-audio-wavs
+          path: ${{ runner.temp }}/graybox-audio-11
+          if-no-files-found: error
+          retention-days: 7

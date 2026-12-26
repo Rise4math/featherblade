@@ -1,0 +1,51 @@
+[
+  {
+    "file": "SK_Player.gltf",
+    "joints": 17,
+    "hasHandRSocket": true,
+    "vertices": 384,
+    "triangles": 192,
+    "materials": [
+      "M_SK_Player_Primary",
+      "M_SK_Player_Accent",
+      "M_SK_Player_Skin"
+    ],
+    "heightMeters": 1.78,
+    "widthMeters": 0.805,
+    "bytes": 36144,
+    "sha256": "9bf7c5a7be2a1b6b1bd2b1453f29aeee17ca509c96d331c98b27ebdb65022657"
+  },
+  {
+    "file": "SK_Challenger.gltf",
+    "joints": 17,
+    "hasHandRSocket": true,
+    "vertices": 408,
+    "triangles": 204,
+    "materials": [
+      "M_SK_Challenger_Primary",
+      "M_SK_Challenger_Accent",
+      "M_SK_Challenger_Skin"
+    ],
+    "heightMeters": 1.8156,
+    "widthMeters": 0.895,
+    "bytes": 37819,
+    "sha256": "e65cf37b7c7409987b8a5ffbe20f4cde15148b95cae039ed5d8b172cf6846703"
+  },
+  {
+    "file": "SK_TowerKeeper.gltf",
+    "joints": 17,
+    "hasHandRSocket": true,
+    "vertices": 480,
+    "triangles": 240,
+    "materials": [
+      "M_SK_TowerKeeper_Primary",
+      "M_SK_TowerKeeper_Accent",
+      "M_SK_TowerKeeper_Skin",
+      "M_TowerKeeper_Phase2Wing"
+    ],
+    "heightMeters": 2.1745,
+    "widthMeters": 1.3928,
+    "bytes": 44488,
+    "sha256": "a78409820945c6a6da7549f06c05a8f4faef01378d0b681e0d93629b710881b7"
+  }
+]

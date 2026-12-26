@@ -1,0 +1,136 @@
+{
+  "mtl": {
+    "file": "CourtAndGear.mtl",
+    "bytes": 997,
+    "sha256": "73d20d3aba1ed8ef9a88b9c4e2e3c6810a693cef2d2ab57e20b467c5e457e41c"
+  },
+  "meshes": [
+    {
+      "file": "SM_CourtFloor.obj",
+      "vertices": 396,
+      "triangles": 132,
+      "materials": [
+        "M_Surround",
+        "M_CourtNear",
+        "M_CourtFar",
+        "M_CourtLine"
+      ],
+      "bboxMinCm": [
+        -1020.0,
+        -479.0,
+        -78.8
+      ],
+      "bboxMaxCm": [
+        1020.0,
+        479.0,
+        1.2
+      ],
+      "bytes": 26327,
+      "sha256": "65e8186edcc1383c40f21a43e4c2865c50abb5e52e178335a67e8da0b63474ba"
+    },
+    {
+      "file": "SM_CourtNet.obj",
+      "vertices": 1728,
+      "triangles": 576,
+      "materials": [
+        "M_NetPost",
+        "M_NetTape",
+        "M_NetMesh"
+      ],
+      "bboxMinCm": [
+        -4.5,
+        -309.5,
+        0.0
+      ],
+      "bboxMaxCm": [
+        4.5,
+        309.5,
+        155.0
+      ],
+      "bytes": 116612,
+      "sha256": "2dfe67d0dd2f7790343bb97db9a3eeee21577244a523fb88075a3b0f2f94237f"
+    },
+    {
+      "file": "SM_RacketHandle.obj",
+      "vertices": 216,
+      "triangles": 72,
+      "materials": [
+        "M_RacketGrip",
+        "M_RacketShaft"
+      ],
+      "bboxMinCm": [
+        -1.6,
+        -1.6,
+        -8.5
+      ],
+      "bboxMaxCm": [
+        1.6,
+        1.6,
+        32.5
+      ],
+      "bytes": 13386,
+      "sha256": "b8da0140bab2ed5479f488c47e1a897b866b0645d8d4661541cf0029d99e8482"
+    },
+    {
+      "file": "SM_RacketHead.obj",
+      "vertices": 1296,
+      "triangles": 432,
+      "materials": [
+        "M_RacketFrame",
+        "M_RacketStrings"
+      ],
+      "bboxMinCm": [
+        -0.9,
+        -14.4,
+        24.6
+      ],
+      "bboxMaxCm": [
+        0.9,
+        14.4,
+        63.4
+      ],
+      "bytes": 83782,
+      "sha256": "12d058ba3f9e9c149c23b8d3c1f7058ac13e6f9d9fcc446824d5ca66e947f2e2"
+    },
+    {
+      "file": "SM_Shuttle_Cork.obj",
+      "vertices": 864,
+      "triangles": 288,
+      "materials": [
+        "M_ShuttleCork"
+      ],
+      "bboxMinCm": [
+        -3.3,
+        -3.3,
+        -3.3
+      ],
+      "bboxMaxCm": [
+        3.3,
+        3.3,
+        3.3
+      ],
+      "bytes": 54524,
+      "sha256": "6b09925af55cd57bb070312022f8a07e3db2588bdb0927642f3fa5aea558b02d"
+    },
+    {
+      "file": "SM_Shuttle_Skirt.obj",
+      "vertices": 192,
+      "triangles": 64,
+      "materials": [
+        "M_ShuttleSkirt"
+      ],
+      "bboxMinCm": [
+        -4.65,
+        -4.65,
+        -8.6
+      ],
+      "bboxMaxCm": [
+        4.65,
+        4.65,
+        -1.4
+      ],
+      "bytes": 11958,
+      "sha256": "868d9f9bbc9e7dd3b6d3a35d92b36fe7ac3e6f15dcf52744266de19707b19e6a"
+    }
+  ]
+}

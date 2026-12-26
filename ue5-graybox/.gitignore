@@ -1,0 +1,8 @@
+/Binaries/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+/BuildOutput/
+*.sln
+*.xcworkspace
+.DS_Store

@@ -1,0 +1,62 @@
+{
+  "project": "Folded Feather: Tower of the Lost Wind - Court, Racket & Shuttle Assets",
+  "issue": 9,
+  "units": "UE5 centimeters (1 m = 100 cm)",
+  "axes": {
+    "court": "Origin at net center (0,0,0); X = length (player -X, opponent +X); Y = width; Z = up",
+    "racket": "Origin at RacketAnchor / hand_r_socket grip center; +Z along shaft toward head; Y = face width; X = swing normal",
+    "shuttle": "Origin at simulation center (0,0,0); local +Z = flight forward direction (cork leads, skirt trails along -Z)"
+  },
+  "court": {
+    "halfLength": 670.0,
+    "halfWidth": 259.0,
+    "serviceLine": 198.0,
+    "lineWidth": 4.0,
+    "lineHeight": 1.2,
+    "floorThickness": 8.0,
+    "surroundMarginX": 350.0,
+    "surroundMarginY": 220.0,
+    "surroundDropZ": -0.8,
+    "surroundThickness": 78.0,
+    "netWidth": 305.0,
+    "netCentre": 152.4,
+    "netPost": 155.0,
+    "tapeBand": 4.5,
+    "netDropHeight": 76.0,
+    "postRadius": 4.5
+  },
+  "racket": {
+    "handleLength": 41.0,
+    "handleCenterZ": 12.0,
+    "gripLength": 18.0,
+    "gripRadius": 1.6,
+    "shaftRadius": 0.45,
+    "headCenterZ": 44.0,
+    "headRadiusY": 13.5,
+    "headRadiusZ": 18.5,
+    "frameTubeRadius": 0.9
+  },
+  "shuttle": {
+    "corkRadius": 3.3,
+    "skirtTopZ": -1.4,
+    "skirtBottomZ": -8.6,
+    "skirtTopRadius": 2.55,
+    "skirtBottomRadius": 4.65,
+    "featherCount": 16
+  },
+  "materials": {
+    "M_Surround":     { "kd": [0.10, 0.14, 0.17], "roughness": 0.90, "metallic": 0.00 },
+    "M_CourtNear":    { "kd": [0.08, 0.25, 0.26], "roughness": 0.82, "metallic": 0.00 },
+    "M_CourtFar":     { "kd": [0.12, 0.30, 0.29], "roughness": 0.80, "metallic": 0.00 },
+    "M_CourtLine":    { "kd": [0.86, 0.88, 0.78], "roughness": 0.65, "metallic": 0.00 },
+    "M_NetPost":      { "kd": [0.24, 0.28, 0.30], "roughness": 0.55, "metallic": 0.30 },
+    "M_NetMesh":      { "kd": [0.34, 0.39, 0.41], "roughness": 0.75, "metallic": 0.05 },
+    "M_NetTape":      { "kd": [0.89, 0.89, 0.83], "roughness": 0.55, "metallic": 0.00 },
+    "M_RacketGrip":   { "kd": [0.055, 0.08, 0.09], "roughness": 0.82, "metallic": 0.00 },
+    "M_RacketShaft":  { "kd": [0.16, 0.22, 0.26], "roughness": 0.38, "metallic": 0.45 },
+    "M_RacketFrame":  { "kd": [0.27, 0.80, 0.98], "roughness": 0.35, "metallic": 0.30 },
+    "M_RacketStrings":{ "kd": [0.89, 0.97, 0.95], "roughness": 0.50, "metallic": 0.00 },
+    "M_ShuttleCork":  { "kd": [0.94, 0.97, 0.96], "roughness": 0.40, "metallic": 0.00 },
+    "M_ShuttleSkirt": { "kd": [0.91, 0.90, 0.84], "roughness": 0.65, "metallic": 0.00 }
+  }
+}

@@ -1,0 +1,78 @@
+# Folded Feather Court & Gear Material Library (aligned with VisualBaseline.json)
+newmtl M_Surround
+Kd 0.1000 0.1400 0.1700
+Pr 0.900
+Pm 0.000
+d 1.000
+
+newmtl M_CourtNear
+Kd 0.0800 0.2500 0.2600
+Pr 0.820
+Pm 0.000
+d 1.000
+
+newmtl M_CourtFar
+Kd 0.1200 0.3000 0.2900
+Pr 0.800
+Pm 0.000
+d 1.000
+
+newmtl M_CourtLine
+Kd 0.8600 0.8800 0.7800
+Pr 0.650
+Pm 0.000
+d 1.000
+
+newmtl M_NetPost
+Kd 0.2400 0.2800 0.3000
+Pr 0.550
+Pm 0.300
+d 1.000
+
+newmtl M_NetMesh
+Kd 0.3400 0.3900 0.4100
+Pr 0.750
+Pm 0.050
+d 1.000
+
+newmtl M_NetTape
+Kd 0.8900 0.8900 0.8300
+Pr 0.550
+Pm 0.000
+d 1.000
+
+newmtl M_RacketGrip
+Kd 0.0550 0.0800 0.0900
+Pr 0.820
+Pm 0.000
+d 1.000
+
+newmtl M_RacketShaft
+Kd 0.1600 0.2200 0.2600
+Pr 0.380
+Pm 0.450
+d 1.000
+
+newmtl M_RacketFrame
+Kd 0.2700 0.8000 0.9800
+Pr 0.350
+Pm 0.300
+d 1.000
+
+newmtl M_RacketStrings
+Kd 0.8900 0.9700 0.9500
+Pr 0.500
+Pm 0.000
+d 1.000
+
+newmtl M_ShuttleCork
+Kd 0.9400 0.9700 0.9600
+Pr 0.400
+Pm 0.000
+d 1.000
+
+newmtl M_ShuttleSkirt
+Kd 0.9100 0.9000 0.8400
+Pr 0.650
+Pm 0.000
+d 1.000

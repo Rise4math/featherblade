@@ -1,0 +1,98 @@
+[
+  {
+    "file": "Anim_Idle.gltf",
+    "joints": 17,
+    "channels": 4,
+    "keyframes": 37,
+    "durationSec": 1.2,
+    "inPlaceRoot": true,
+    "bytes": 8180,
+    "sha256": "d221cbc021103d2a5b92a974af0d0d0e6f069c80688154259f6ee21f308e94f7",
+    "contactFrame": null,
+    "trigger": "OnAthleteFrame(Velocity, Balance): |Velocity| < 30 cm/s && Balance >= 35"
+  },
+  {
+    "file": "Anim_Run.gltf",
+    "joints": 17,
+    "channels": 9,
+    "keyframes": 19,
+    "durationSec": 0.6,
+    "inPlaceRoot": true,
+    "bytes": 10684,
+    "sha256": "861067ced51d432e9076e5104e07f5ca6687a7d94af703e37082f4293b94ba0d",
+    "contactFrame": null,
+    "trigger": "OnAthleteFrame(Velocity, Balance): |Velocity| >= 30 cm/s (playrate scaled by speed / 460 cm/s)"
+  },
+  {
+    "file": "Anim_Swing.gltf",
+    "joints": 17,
+    "channels": 4,
+    "keyframes": 12,
+    "durationSec": 0.3667,
+    "inPlaceRoot": true,
+    "bytes": 5915,
+    "sha256": "2d5f79a039e6715d14e40e014086d221ba7c8f5acbaf8bc440ca123882af8bd2",
+    "contactFrame": 5,
+    "trigger": "OnFeatherCue(Windup -> Hit / Serve)"
+  },
+  {
+    "file": "Anim_PerfectCounter.gltf",
+    "joints": 17,
+    "channels": 4,
+    "keyframes": 11,
+    "durationSec": 0.3333,
+    "inPlaceRoot": true,
+    "bytes": 5845,
+    "sha256": "d8a279ee74d52496bc274c4310779f23e0b25ff9be0d335c36ea8d0e1b0a96a8",
+    "contactFrame": 4,
+    "trigger": "OnFeatherCue(Perfect)"
+  },
+  {
+    "file": "Anim_RescueLift.gltf",
+    "joints": 17,
+    "channels": 6,
+    "keyframes": 13,
+    "durationSec": 0.4,
+    "inPlaceRoot": true,
+    "bytes": 7413,
+    "sha256": "818234a6b79edbcc1322bcc89121fbce788cddd16e7d8c7dfe28804c65ebbfb7",
+    "contactFrame": 6,
+    "trigger": "OnFeatherCue(Rescue)"
+  },
+  {
+    "file": "Anim_DashRescue.gltf",
+    "joints": 17,
+    "channels": 8,
+    "keyframes": 12,
+    "durationSec": 0.3667,
+    "inPlaceRoot": true,
+    "bytes": 8640,
+    "sha256": "b36137175909b8cf16753439b17125569808326470801988033397a7dd37947b",
+    "contactFrame": 5,
+    "trigger": "OnFeatherCue(Dash / DashRescue)"
+  },
+  {
+    "file": "Anim_SkillGaleBreak.gltf",
+    "joints": 17,
+    "channels": 6,
+    "keyframes": 14,
+    "durationSec": 0.4333,
+    "inPlaceRoot": true,
+    "bytes": 7559,
+    "sha256": "f06401b205a8f818804d238989d8c72be9127bf2c89c7a46c997983bbc77a024",
+    "contactFrame": 6,
+    "trigger": "OnFeatherCue(Skill)"
+  },
+  {
+    "file": "Anim_Stagger.gltf",
+    "joints": 17,
+    "channels": 4,
+    "keyframes": 14,
+    "durationSec": 0.4333,
+    "inPlaceRoot": true,
+    "bytes": 6101,
+    "sha256": "fb04a0ef593b3e13a1db3d4fbb7e3cf8515188e0283962cae6ecba031b893d2b",
+    "contactFrame": null,
+    "trigger": "OnAthleteFrame(Velocity, Balance): Balance < 35"
+  }
+]

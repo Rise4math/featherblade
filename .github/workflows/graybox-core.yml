@@ -1,0 +1,46 @@
+name: Graybox core tests
+
+on:
+  pull_request:
+    paths:
+      - ue5-graybox/**
+      - .github/workflows/graybox-core.yml
+  push:
+    branches: [main]
+    paths:
+      - ue5-graybox/**
+      - .github/workflows/graybox-core.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Core and smoke launcher (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            cxx: g++
+          - os: macos-15
+            cxx: clang++
+    defaults:
+      run:
+        working-directory: ue5-graybox
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run C++ flight and match tests
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: bash Scripts/test-core.sh
+      - name: Check smoke launcher with test bundles
+        run: python3 -B Tests/SmokeAppTests.py -v
+      - name: Run offline asset pipeline regression tests
+        run: python3 -B Tests/AssetPipelineTests.py -v
